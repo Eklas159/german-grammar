@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Ultimate German Fluency Builder System v3.0</title>
+    <style>
+        @page { margin: 1.5cm; size: A4; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.4;
+            color: #1a1a1a;
+            padding: 20px;
+            max-width: 210mm;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 18pt;
+            color: #0d47a1;
+            border-bottom: 3px solid #0d47a1;
+            padding-bottom: 8px;
+            margin-bottom: 4px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 9pt;
+            color: #555;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+        h2 {
+            font-size: 13pt;
+            color: #fff;
+            background: #1565c0;
+            padding: 5px 10px;
+            margin: 14px 0 8px 0;
+            border-radius: 4px;
+            page-break-after: avoid;
+        }
+        h3 {
+            font-size: 11pt;
+            color: #0d47a1;
+            margin: 10px 0 5px 0;
+            border-left: 4px solid #1565c0;
+            padding-left: 8px;
+        }
+        h4 {
+            font-size: 10pt;
+            color: #333;
+            margin: 8px 0 4px 0;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0 10px 0;
+            font-size: 9pt;
+        }
+        th {
+            background: #e3f2fd;
+            color: #0d47a1;
+            padding: 5px 6px;
+            border: 1px solid #90caf9;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 4px 6px;
+            border: 1px solid #ccc;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f8f9fa; }
+        .highlight { background: #fff9c4 !important; font-weight: bold; }
+        .danger { background: #ffebee !important; }
+        .success { background: #e8f5e9 !important; }
+        .mnemonic {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 5px 10px;
+            margin: 6px 0;
+            font-size: 9pt;
+            border-radius: 0 4px 4px 0;
+        }
+        .rule-box {
+            background: #e8f5e9;
+            border: 1px solid #66bb6a;
+            padding: 6px 10px;
+            margin: 6px 0;
+            border-radius: 4px;
+            font-size: 9pt;
+        }
+        .warning-box {
+            background: #fce4ec;
+            border: 1px solid #e57373;
+            padding: 6px 10px;
+            margin: 6px 0;
+            border-radius: 4px;
+            font-size: 9pt;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .three-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+        .section-box {
+            border: 1px solid #ddd;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        ul, ol { padding-left: 18px; margin: 4px 0; }
+        li { margin: 2px 0; }
+        .example { color: #2e7d32; font-style: italic; }
+        .wrong { color: #c62828; text-decoration: line-through; }
+        .correct { color: #2e7d32; font-weight: bold; }
+        .page-break { page-break-before: always; }
+        .compact { font-size: 8.5pt; }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 8px;
+            border-top: 2px solid #0d47a1;
+            font-size: 8pt;
+            color: #666;
+        }
+        .flowchart {
+            background: #f3e5f5;
+            border: 2px solid #9c27b0;
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 6px;
+            font-size: 9pt;
+        }
+        .flowchart .step {
+            margin: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .flowchart .step::before {
+            content: "→";
+            position: absolute;
+            left: 4px;
+            color: #7b1fa2;
+            font-weight: bold;
+        }
+        .flowchart .decision {
+            background: #e1bee7;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 2px 0;
+        }
+        .practice-box {
+            background: #e0f7fa;
+            border: 2px solid #00acc1;
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 6px;
+            font-size: 9pt;
+        }
+        .practice-box .blank {
+            display: inline-block;
+            min-width: 80px;
+            border-bottom: 2px solid #00695c;
+            margin: 0 4px;
+        }
+        .practice-box li {
+            margin: 5px 0;
+        }
+
+        /* ===== COLOR-CODED GRAMMAR SYSTEM ===== */
+        /* Each grammatical role has a unique, meaningful color */
+        .c-nom { color: #1565c0; font-weight: bold; border-bottom: 2px solid #1565c0; } /* Nominative = BLUE (subject=sky) */
+        .c-acc { color: #c62828; font-weight: bold; border-bottom: 2px solid #c62828; } /* Accusative = RED (target=hit) */
+        .c-dat { color: #2e7d32; font-weight: bold; border-bottom: 2px solid #2e7d32; } /* Dative = GREEN (receiver=give) */
+        .c-gen { color: #6a1b9a; font-weight: bold; border-bottom: 2px solid #6a1b9a; } /* Genitive = PURPLE (possession=royal) */
+        .c-verb { color: #e65100; font-weight: bold; } /* Verb = ORANGE (action=fire) */
+        .c-prep { color: #00838f; font-weight: bold; background: #e0f7fa; padding: 0 3px; border-radius: 2px; } /* Preposition = TEAL (bridge) */
+        .c-adj { color: #f57f17; font-style: italic; border-bottom: 1px dashed #f57f17; } /* Adjective ending = GOLD (decoration) */
+        .c-modal { color: #ad1457; font-weight: bold; } /* Modal verb = MAGENTA (power) */
+        .c-inf { color: #e65100; font-style: italic; } /* Infinitive = ORANGE italic (action at end) */
+        .c-part { color: #bf360c; font-weight: bold; text-decoration: underline; } /* Partizip II = DARK ORANGE underlined */
+        .c-prefix { color: #1b5e20; background: #c8e6c9; padding: 0 2px; border-radius: 2px; } /* Separable prefix = GREEN bg */
+        .c-neg { color: #b71c1c; background: #ffcdd2; padding: 0 3px; border-radius: 2px; } /* Negation = RED bg */
+        .c-conj { color: #4527a0; font-weight: bold; background: #ede7f6; padding: 0 3px; border-radius: 2px; } /* Conjunction = DEEP PURPLE */
+        .c-refl { color: #00695c; font-weight: bold; text-decoration: underline dotted; } /* Reflexive = TEAL underline */
+
+        /* Color Legend Box */
+        .color-legend {
+            background: #fafafa;
+            border: 2px solid #1565c0;
+            border-radius: 6px;
+            padding: 8px 14px;
+            margin: 10px 0;
+            font-size: 8.5pt;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 4px 16px;
+        }
+        .color-legend span {
+            display: inline-block;
+            padding: 1px 0;
+        }
+        @media print {
+            .c-nom, .c-acc, .c-dat, .c-gen, .c-verb, .c-prep, .c-adj, .c-modal, .c-inf, .c-part, .c-prefix, .c-neg, .c-conj, .c-refl {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Audio/TTS Button Styles */
+        .speak-btn {
+            display: inline-block;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 1px 5px;
+            margin-left: 4px;
+            border-radius: 3px;
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            vertical-align: middle;
+            transition: background 0.2s, transform 0.1s;
+            user-select: none;
+        }
+        .speak-btn:hover {
+            background: #bbdefb;
+            transform: scale(1.1);
+        }
+        .speak-btn:active {
+            background: #90caf9;
+            transform: scale(0.95);
+        }
+        .speak-btn.speaking {
+            background: #fff9c4;
+            border-color: #fbc02d;
+            animation: pulse 0.8s infinite alternate;
+        }
+        @keyframes pulse {
+            from { opacity: 1; }
+            to { opacity: 0.6; }
+        }
+        .audio-controls {
+            background: #e8eaf6;
+            border: 1px solid #7986cb;
+            border-radius: 6px;
+            padding: 8px 14px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 9pt;
+        }
+        .audio-controls label {
+            font-weight: bold;
+            color: #283593;
+        }
+        .audio-controls select, .audio-controls input {
+            padding: 3px 6px;
+            border-radius: 3px;
+            border: 1px solid #9fa8da;
+        }
+        .speed-label {
+            font-size: 8pt;
+            color: #555;
+        }
+        @media print {
+            .speak-btn, .audio-controls { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>🇩🇪 THE ULTIMATE GERMAN FLUENCY BUILDER SYSTEM</h1>
+<p class="subtitle">Complete Grammar Engine • Engineered for Permanent Retention, Exam Domination & Real-World Fluency (A1 → B2+) • v3.5 — Enhanced with 100+ Examples</p>
+
+<!-- Audio Controls Panel -->
+<div class="audio-controls" id="audioPanel">
+    <label>🔊 Audio Settings:</label>
+    <span>Speed: <input type="range" id="speechRate" min="0.3" max="1.5" step="0.1" value="0.8" style="width:80px;"> <span id="rateDisplay" class="speed-label">0.8x</span></span>
+    <span>Voice: <select id="voiceSelect"><option>Loading...</option></select></span>
+    <button onclick="speakAll()" style="padding:3px 10px; border-radius:4px; background:#1565c0; color:#fff; border:none; cursor:pointer;">▶ Read All Examples</button>
+    <button onclick="window.speechSynthesis.cancel()" style="padding:3px 10px; border-radius:4px; background:#c62828; color:#fff; border:none; cursor:pointer;">⏹ Stop</button>
+</div>
+
+<script>
+// ===== TEXT-TO-SPEECH ENGINE =====
+let germanVoice = null;
+let voices = [];
+
+function loadVoices() {
+    voices = window.speechSynthesis.getVoices();
+    const select = document.getElementById('voiceSelect');
+    const germanVoices = voices.filter(v => v.lang.startsWith('de'));
+
+    if (germanVoices.length > 0) {
+        select.innerHTML = '';
+        germanVoices.forEach((v, i) => {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.textContent = v.name + (v.localService ? ' (local)' : ' (online)');
+            select.appendChild(opt);
+        });
+        germanVoice = germanVoices[0];
+        select.onchange = () => { germanVoice = germanVoices[select.value]; };
+    } else {
+        select.innerHTML = '<option>No German voice found</option>';
+    }
+}
+
+window.speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+// Speed slider
+document.getElementById('speechRate').oninput = function() {
+    document.getElementById('rateDisplay').textContent = this.value + 'x';
+};
+
+function speak(text, btn) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'de-DE';
+    utterance.rate = parseFloat(document.getElementById('speechRate').value);
+    utterance.pitch = 1;
+    if (germanVoice) utterance.voice = germanVoice;
+
+    if (btn) {
+        btn.classList.add('speaking');
+        utterance.onend = () => btn.classList.remove('speaking');
+        utterance.onerror = () => btn.classList.remove('speaking');
+    }
+    window.speechSynthesis.speak(utterance);
+}
+
+function speakAll() {
+    const btns = document.querySelectorAll('.speak-btn');
+    let index = 0;
+    function speakNext() {
+        if (index >= btns.length) return;
+        const btn = btns[index];
+        const text = btn.getAttribute('data-text');
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'de-DE';
+        utterance.rate = parseFloat(document.getElementById('speechRate').value);
+        if (germanVoice) utterance.voice = germanVoice;
+        btn.classList.add('speaking');
+        utterance.onend = () => {
+            btn.classList.remove('speaking');
+            index++;
+            setTimeout(speakNext, 400);
+        };
+        utterance.onerror = () => {
+            btn.classList.remove('speaking');
+            index++;
+            speakNext();
+        };
+        window.speechSynthesis.speak(utterance);
+    }
+    window.speechSynthesis.cancel();
+    speakNext();
+}
+
+// Utility: create a speak button
+function s(text) {
+    return '<span class="speak-btn" data-text="' + text.replace(/"/g, '&quot;') + '" onclick="speak(this.dataset.text, this)">🔊</span>';
+}
+</script>
+
+<!-- ===== COLOR LEGEND ===== -->
+<div class="color-legend">
+    <span><span class="c-nom">■ NOMINATIVE</span> (subject)</span>
+    <span><span class="c-acc">■ ACCUSATIVE</span> (direct object)</span>
+    <span><span class="c-dat">■ DATIVE</span> (indirect/receiver)</span>
+    <span><span class="c-gen">■ GENITIVE</span> (possession)</span>
+    <span><span class="c-verb">■ VERB</span> (conjugated)</span>
+    <span><span class="c-inf">■ INFINITIVE</span> (at end)</span>
+    <span><span class="c-modal">■ MODAL</span> (power verb)</span>
+    <span><span class="c-prep">■ PREPOSITION</span> (case-forcer)</span>
+    <span><span class="c-adj">■ ADJ ENDING</span> (decoration)</span>
+    <span><span class="c-prefix">■ SEP. PREFIX</span> (detaches)</span>
+    <span><span class="c-neg">■ NEGATION</span> (nicht/kein)</span>
+    <span><span class="c-conj">■ CONJUNCTION</span> (connector)</span>
+    <span><span class="c-refl">■ REFLEXIVE</span> (sich/mich)</span>
+    <span><span class="c-part">■ PARTIZIP II</span> (past participle)</span>
+</div>
+<p style="font-size:8pt; color:#666; text-align:center; margin-bottom:12px;">👆 This color code applies to highlighted example sentences below. It helps your brain instantly spot grammar patterns.</p>
+
+<!-- ============ SECTION 1: CASE DECISION FLOWCHART ============ -->
+<h2>1. 🧭 CASE-DECISION FLOWCHART (Use This First!)</h2>
+<p>Before declining anything, run through this mental algorithm:</p>
+
+<div class="flowchart">
+    <p><strong>START: You have a noun/pronoun. What case does it need?</strong></p>
+    <div class="step"><span class="decision">Q1: Is it after a PREPOSITION?</span></div>
+    <div class="step" style="padding-left: 40px;"><strong>YES →</strong> Which preposition?</div>
+    <div class="step" style="padding-left: 60px;">• für/um/durch/gegen/ohne (FUDGO) → <strong>ACCUSATIVE</strong> ✅</div>
+    <div class="step" style="padding-left: 60px;">• aus/bei/mit/nach/seit/von/zu/gegenüber → <strong>DATIVE</strong> ✅</div>
+    <div class="step" style="padding-left: 60px;">• Two-way (in/auf/an/unter/über/vor/hinter/neben/zwischen):</div>
+    <div class="step" style="padding-left: 80px;">— Movement/direction (Wohin?) → <strong>ACCUSATIVE</strong> ✅</div>
+    <div class="step" style="padding-left: 80px;">— Location/static (Wo?) → <strong>DATIVE</strong> ✅</div>
+    <div class="step" style="padding-left: 80px;">— Fixed verb+prep combo? → Check the list (usually Acc) ✅</div>
+    <div class="step" style="padding-left: 60px;">• (an)statt/trotz/während/wegen → <strong>GENITIVE</strong> ✅</div>
+    <br>
+    <div class="step"><span class="decision">Q2: No preposition — Is it a VERB that forces a case?</span></div>
+    <div class="step" style="padding-left: 40px;"><strong>YES →</strong> helfen/danken/gehören/gefallen/folgen/antworten etc. → <strong>DATIVE</strong> ✅</div>
+    <div class="step" style="padding-left: 40px;"><strong>YES →</strong> Most other transitive verbs (sehen, kaufen, besuchen...) → <strong>ACCUSATIVE</strong> ✅</div>
+    <div class="step" style="padding-left: 40px;"><strong>YES →</strong> Verb takes TWO objects (geben, zeigen, schenken) → Person = <strong>DAT</strong>, Thing = <strong>ACC</strong> ✅</div>
+    <br>
+    <div class="step"><span class="decision">Q3: Is it the SUBJECT of the sentence? (Who/what does the action?)</span></div>
+    <div class="step" style="padding-left: 40px;"><strong>YES →</strong> <strong>NOMINATIVE</strong> ✅</div>
+    <br>
+    <div class="step"><span class="decision">Q4: Does it show POSSESSION? (Whose?)</span></div>
+    <div class="step" style="padding-left: 40px;"><strong>YES →</strong> <strong>GENITIVE</strong> ✅</div>
+</div>
+
+<div class="mnemonic">🧠 <strong>Run Q1 → Q2 → Q3 → Q4 in order.</strong> Prepositions override everything. If no preposition, check the verb. If neither, it's Nominative (subject) or Genitive (possession).</div>
+
+<h4>📝 Flowchart Worked Examples:</h4>
+<table class="compact">
+    <tr><th>Sentence</th><th>Which noun?</th><th>Flowchart Steps</th><th>Result</th></tr>
+    <tr>
+        <td class="example">Ich gehe in ___ Park.</td>
+        <td>Park (M)</td>
+        <td>Q1: ✅ "in" = two-way → Movement (Wohin?) → ACC</td>
+        <td><strong>in den Park</strong></td>
+    </tr>
+    <tr>
+        <td class="example">Ich sitze in ___ Park.</td>
+        <td>Park (M)</td>
+        <td>Q1: ✅ "in" = two-way → Location (Wo?) → DAT</td>
+        <td><strong>in dem Park</strong></td>
+    </tr>
+    <tr>
+        <td class="example">Er hilft ___ Frau.</td>
+        <td>Frau (F)</td>
+        <td>Q1: No prep. Q2: ✅ "helfen" forces DAT</td>
+        <td><strong>der Frau</strong></td>
+    </tr>
+    <tr>
+        <td class="example">Ich kaufe ___ Auto.</td>
+        <td>Auto (N)</td>
+        <td>Q1: No prep. Q2: ✅ "kaufen" = transitive → ACC</td>
+        <td><strong>das Auto</strong></td>
+    </tr>
+    <tr>
+        <td class="example">___ Hund schläft.</td>
+        <td>Hund (M)</td>
+        <td>Q1: No. Q2: No. Q3: ✅ Subject (who sleeps?) → NOM</td>
+        <td><strong>Der Hund</strong></td>
+    </tr>
+    <tr>
+        <td class="example">Das Buch ___ Lehrers...</td>
+        <td>Lehrer (M)</td>
+        <td>Q1: No. Q2: No. Q3: No. Q4: ✅ Whose book? → GEN</td>
+        <td><strong>des Lehrers</strong></td>
+    </tr>
+    <tr>
+        <td class="example">Ich gebe ___ Kind ein Buch.</td>
+        <td>Kind (N)</td>
+        <td>Q1: No. Q2: ✅ "geben" = two objects → Person = DAT</td>
+        <td><strong>dem Kind</strong></td>
+    </tr>
+</table>
+
+<!-- ============ SECTION 2: CASES ============ -->
+<h2>2. THE 4-CASE MASTER FRAMEWORK</h2>
+<p>Every noun in German has a <strong>job</strong> (Case). Identify the job → apply the correct article instantly.</p>
+
+<table>
+    <tr>
+        <th>Case</th><th>Role</th><th>Mental Trigger</th>
+        <th>der (M)</th><th>die (F)</th><th>das (N)</th><th>die (Pl)</th>
+        <th>ein (M)</th><th>eine (F)</th><th>ein (N)</th>
+    </tr>
+    <tr class="highlight">
+        <td><strong>Nominative</strong></td><td>DOER</td><td>Who/What IS/DOES?</td>
+        <td>der</td><td>die</td><td>das</td><td>die</td>
+        <td>ein</td><td>eine</td><td>ein</td>
+    </tr>
+    <tr>
+        <td><strong>Accusative</strong></td><td>TARGET</td><td>Whom/What is acted ON?</td>
+        <td><strong>den</strong></td><td>die</td><td>das</td><td>die</td>
+        <td><strong>einen</strong></td><td>eine</td><td>ein</td>
+    </tr>
+    <tr>
+        <td><strong>Dative</strong></td><td>RECEIVER</td><td>To/For WHOM?</td>
+        <td><strong>dem</strong></td><td><strong>der</strong></td><td><strong>dem</strong></td><td><strong>den +n</strong></td>
+        <td><strong>einem</strong></td><td><strong>einer</strong></td><td><strong>einem</strong></td>
+    </tr>
+    <tr>
+        <td><strong>Genitive</strong></td><td>OWNER</td><td>Whose? / Of what?</td>
+        <td><strong>des +s</strong></td><td><strong>der</strong></td><td><strong>des +s</strong></td><td><strong>der</strong></td>
+        <td><strong>eines +s</strong></td><td><strong>einer</strong></td><td><strong>eines +s</strong></td>
+    </tr>
+</table>
+
+<div class="mnemonic">
+    <strong>🧠 Memory Hacks:</strong><br>
+    • <strong>Masculine Chain (R-N-M-S):</strong> de<u>R</u> → de<u>N</u> → de<u>M</u> → de<u>S</u> (Only M changes in Accusative!)<br>
+    • <strong>Dative Plural Double-Tax:</strong> Article = <em>den</em> + noun gets <em>-n</em> (mit den Kinder<u>n</u>)<br>
+    • <strong>Genitive Masculine/Neuter:</strong> Article gets -s AND noun gets -(e)s (des Mann<u>es</u>)
+</div>
+
+<h3>📝 Cases in Action — Full Sentence Examples with Explanations</h3>
+<table>
+    <tr><th>Case</th><th>Full Sentence (color-coded)</th><th>Translation</th><th>Why this case?</th></tr>
+    <tr class="highlight">
+        <td rowspan="3"><strong>NOM</strong></td>
+        <td class="example"><span class="c-nom">Der Hund</span> <span class="c-verb">schläft</span>.</td>
+        <td>The dog sleeps.</td>
+        <td>Subject — WHO sleeps? → der Hund</td>
+    </tr>
+    <tr class="highlight">
+        <td class="example"><span class="c-nom">Eine Frau</span> <span class="c-verb">liest</span> ein Buch.</td>
+        <td>A woman reads a book.</td>
+        <td>Subject — WHO reads? → eine Frau</td>
+    </tr>
+    <tr class="highlight">
+        <td class="example">Das <span class="c-verb">ist</span> <span class="c-nom">ein guter Lehrer</span>.</td>
+        <td>That is a good teacher.</td>
+        <td>After "sein" (to be) → always Nominative!</td>
+    </tr>
+    <tr>
+        <td rowspan="3"><strong>ACC</strong></td>
+        <td class="example"><span class="c-nom">Ich</span> <span class="c-verb">sehe</span> <span class="c-acc">den Mann</span>.</td>
+        <td>I see the man.</td>
+        <td>Direct object — Whom do I see? → den Mann</td>
+    </tr>
+    <tr>
+        <td class="example"><span class="c-nom">Sie</span> <span class="c-verb">kauft</span> <span class="c-acc">einen Computer</span>.</td>
+        <td>She buys a computer.</td>
+        <td>Direct object — What does she buy? → einen Computer</td>
+    </tr>
+    <tr>
+        <td class="example"><span class="c-nom">Wir</span> <span class="c-verb">haben</span> <span class="c-acc">keine Zeit</span>.</td>
+        <td>We have no time.</td>
+        <td>haben always takes Accusative → keine Zeit (F)</td>
+    </tr>
+    <tr>
+        <td rowspan="4"><strong>DAT</strong></td>
+        <td class="example"><span class="c-nom">Ich</span> <span class="c-verb">gebe</span> <span class="c-dat">dem Kind</span> <span class="c-acc">einen Ball</span>.</td>
+        <td>I give the child a ball.</td>
+        <td>Indirect object — To whom? → dem Kind</td>
+    </tr>
+    <tr>
+        <td class="example"><span class="c-nom">Er</span> <span class="c-verb">hilft</span> <span class="c-dat">seiner Mutter</span>.</td>
+        <td>He helps his mother.</td>
+        <td>helfen forces Dative → seiner Mutter (F)</td>
+    </tr>
+    <tr>
+        <td class="example"><span class="c-nom">Ich</span> <span class="c-verb">fahre</span> <span class="c-prep">mit</span> <span class="c-dat">dem Zug</span>.</td>
+        <td>I travel by train.</td>
+        <td>"mit" forces Dative → dem Zug (M)</td>
+    </tr>
+    <tr>
+        <td class="example"><span class="c-dat">Mir</span> <span class="c-verb">ist</span> kalt.</td>
+        <td>I'm cold. (lit: To me it is cold)</td>
+        <td>Dative of experience — feeling happens TO me</td>
+    </tr>
+    <tr>
+        <td rowspan="3"><strong>GEN</strong></td>
+        <td class="example">Das Auto <span class="c-gen">des Mannes</span> <span class="c-verb">ist</span> rot.</td>
+        <td>The man's car is red.</td>
+        <td>Possession — Whose car? → des Mannes</td>
+    </tr>
+    <tr>
+        <td class="example">Die Farbe <span class="c-gen">der Blume</span> <span class="c-verb">ist</span> schön.</td>
+        <td>The color of the flower is beautiful.</td>
+        <td>Possession (F) — Of what? → der Blume</td>
+    </tr>
+    <tr>
+        <td class="example"><span class="c-prep">Wegen</span> <span class="c-gen">des Wetters</span> <span class="c-verb">bleibe</span> <span class="c-nom">ich</span>.</td>
+        <td>Because of the weather, I stay.</td>
+        <td>"wegen" forces Genitive → des Wetters (N)</td>
+    </tr>
+</table>
+
+<div class="mnemonic">🧠 <strong>Mini-Story using ALL 4 cases (color-coded):</strong><br>
+<span style="font-size:10pt;"><span class="c-nom">Der Mann</span> (NOM—subject) <span class="c-verb">gibt</span> <span class="c-dat">der Frau</span> (DAT—to whom) <span class="c-acc">den Schlüssel</span> (ACC—what) <span class="c-gen">des Hauses</span> (GEN—of what).</span><br>
+= The man gives the woman the key of the house.</div>
+
+<!-- ============ SECTION 3: N-DEKLINATION ============ -->
+<h2>3. N-DEKLINATION (Weak Noun Declension)</h2>
+<p>A special group of <strong>masculine nouns</strong> that add <strong>-(e)n</strong> in ALL cases except Nominative singular.</p>
+
+<table>
+    <tr><th>Case</th><th>Normal Masculine</th><th>N-Deklination Noun</th></tr>
+    <tr class="highlight"><td>Nominativ</td><td>der Mann</td><td>der Student</td></tr>
+    <tr><td>Akkusativ</td><td>den Mann</td><td>den Student<strong>en</strong></td></tr>
+    <tr><td>Dativ</td><td>dem Mann</td><td>dem Student<strong>en</strong></td></tr>
+    <tr><td>Genitiv</td><td>des Mannes</td><td>des Student<strong>en</strong></td></tr>
+    <tr><td>Plural (all)</td><td>die Männer</td><td>die Student<strong>en</strong></td></tr>
+</table>
+
+<h4>Which nouns follow N-Deklination?</h4>
+<div class="two-col">
+    <div class="section-box">
+        <h4>🔵 Pattern 1: Masculine nouns ending in -e (people/animals)</h4>
+        <ul>
+            <li>der Jung<strong>e</strong> → den/dem/des Jung<strong>en</strong></li>
+            <li>der Kolleg<strong>e</strong> → den/dem/des Kolleg<strong>en</strong></li>
+            <li>der Kunde → den/dem/des Kunde<strong>n</strong></li>
+            <li>der Nachbar → den/dem/des Nachbar<strong>n</strong></li>
+            <li>der Löwe, der Affe, der Hase</li>
+        </ul>
+    </div>
+    <div class="section-box">
+        <h4>🔵 Pattern 2: Foreign-origin masculine nouns</h4>
+        <ul>
+            <li><strong>-ent:</strong> der Student, Patient, Präsident</li>
+            <li><strong>-ant:</strong> der Elefant, Demonstrant</li>
+            <li><strong>-ist:</strong> der Tourist, Journalist, Polizist</li>
+            <li><strong>-at:</strong> der Soldat, Demokrat</li>
+            <li><strong>-oge:</strong> der Biologe, Psychologe</li>
+            <li><strong>-graf/-graph:</strong> der Fotograf</li>
+        </ul>
+    </div>
+</div>
+
+<div class="two-col" style="margin-top: 8px;">
+    <div class="section-box">
+        <h4>🔵 Pattern 3: Other common N-Deklination nouns</h4>
+        <ul>
+            <li>der <strong>Herr</strong> → den/dem Herr<strong>n</strong>, des Herr<strong>n</strong></li>
+            <li>der <strong>Mensch</strong> → den/dem/des Mensch<strong>en</strong></li>
+            <li>der <strong>Nachbar</strong> → den/dem/des Nachbar<strong>n</strong></li>
+            <li>der <strong>Bauer</strong> → den/dem/des Bauer<strong>n</strong></li>
+        </ul>
+    </div>
+    <div class="section-box">
+        <h4>⚠️ Special case: das Herz (the only neuter!)</h4>
+        <ul>
+            <li>Nom: das Herz</li>
+            <li>Acc: das Herz</li>
+            <li>Dat: dem Herz<strong>en</strong></li>
+            <li>Gen: des Herz<strong>ens</strong></li>
+        </ul>
+    </div>
+</div>
+
+<div class="warning-box">
+    <strong>⚠️ Common Exam Traps:</strong><br>
+    <span class="wrong">Ich frage den Student.</span> → <span class="correct">Ich frage den Studenten.</span><br>
+    <span class="wrong">Er hilft dem Kollege.</span> → <span class="correct">Er hilft dem Kollegen.</span><br>
+    <span class="wrong">Das Auto des Nachbar.</span> → <span class="correct">Das Auto des Nachbarn.</span>
+</div>
+
+<div class="mnemonic">🧠 <strong>Test:</strong> Is it masculine + refers to a living being + ends in -e/-ent/-ist/-ant/-at/-oge? → It's N-Deklination. Add <strong>-(e)n</strong> everywhere except Nominative singular!</div>
+
+<h4>📝 N-Deklination in Full Sentences (all 4 cases):</h4>
+<table class="compact">
+    <tr><th>Case</th><th>Sentence</th><th>Translation</th><th>N-Dekl noun</th></tr>
+    <tr class="highlight"><td>Nom</td><td class="example"><strong>Der Student</strong> lernt Deutsch.</td><td>The student learns German.</td><td>der Student (no change)</td></tr>
+    <tr><td>Acc</td><td class="example">Ich kenne <strong>den Studenten</strong> gut.</td><td>I know the student well.</td><td>den Student<strong>en</strong></td></tr>
+    <tr><td>Dat</td><td class="example">Ich helfe <strong>dem Studenten</strong> bei den Hausaufgaben.</td><td>I help the student with homework.</td><td>dem Student<strong>en</strong></td></tr>
+    <tr><td>Gen</td><td class="example">Die Noten <strong>des Studenten</strong> sind gut.</td><td>The student's grades are good.</td><td>des Student<strong>en</strong></td></tr>
+    <tr><td>Nom</td><td class="example"><strong>Der Junge</strong> spielt im Garten.</td><td>The boy plays in the garden.</td><td>der Junge (no change)</td></tr>
+    <tr><td>Acc</td><td class="example">Siehst du <strong>den Jungen</strong> dort?</td><td>Do you see the boy there?</td><td>den Jung<strong>en</strong></td></tr>
+    <tr><td>Dat</td><td class="example">Ich gebe <strong>dem Jungen</strong> einen Ball.</td><td>I give the boy a ball.</td><td>dem Jung<strong>en</strong></td></tr>
+    <tr><td>Acc</td><td class="example">Der Polizist fragt <strong>den Touristen</strong> nach dem Ausweis.</td><td>The policeman asks the tourist for ID.</td><td>den Tourist<strong>en</strong></td></tr>
+</table>
+
+<!-- ============ SECTION 4: PREPOSITIONS ============ -->
+<h2>4. CASE-FORCING PREPOSITIONS (Non-Negotiable)</h2>
+
+<div class="two-col">
+    <div class="section-box">
+        <h4>🎯 ACCUSATIVE ONLY — "FUDGO"</h4>
+        <table class="compact">
+            <tr><td><strong>F</strong>ür</td><td>For</td><td class="example">für einen Freund</td></tr>
+            <tr><td><strong>U</strong>m</td><td>Around/At</td><td class="example">um den Tisch</td></tr>
+            <tr><td><strong>D</strong>urch</td><td>Through</td><td class="example">durch das Tor</td></tr>
+            <tr><td><strong>G</strong>egen</td><td>Against</td><td class="example">gegen den Wind</td></tr>
+            <tr><td><strong>O</strong>hne</td><td>Without</td><td class="example">ohne einen Cent</td></tr>
+        </table>
+    </div>
+    <div class="section-box">
+        <h4>🎁 DATIVE ONLY — "Blue Danube Waltz"</h4>
+        <table class="compact">
+            <tr><td><strong>Aus</strong></td><td>Out of/From</td><td class="example">aus dem Haus</td></tr>
+            <tr><td><strong>Bei</strong></td><td>At/Near</td><td class="example">bei der Arbeit</td></tr>
+            <tr><td><strong>Mit</strong></td><td>With</td><td class="example">mit dem Auto</td></tr>
+            <tr><td><strong>Nach</strong></td><td>After/To</td><td class="example">nach der Schule</td></tr>
+            <tr><td><strong>Seit</strong></td><td>Since/For</td><td class="example">seit einem Jahr</td></tr>
+            <tr><td><strong>Von</strong></td><td>From/Of</td><td class="example">von der Frau</td></tr>
+            <tr><td><strong>Zu</strong></td><td>To</td><td class="example">zu einem Arzt</td></tr>
+            <tr><td><strong>Gegenüber</strong></td><td>Opposite</td><td class="example">gegenüber dem Bahnhof</td></tr>
+        </table>
+    </div>
+</div>
+
+<h4 style="margin-top: 10px;">📜 GENITIVE PREPOSITIONS</h4>
+<table class="compact">
+    <tr><td><strong>wegen</strong></td><td>because of</td><td class="example">wegen des Wetters</td></tr>
+    <tr><td><strong>während</strong></td><td>during</td><td class="example">während der Pause</td></tr>
+    <tr><td><strong>trotz</strong></td><td>despite</td><td class="example">trotz des Regens</td></tr>
+    <tr><td><strong>(an)statt</strong></td><td>instead of</td><td class="example">statt eines Geschenks</td></tr>
+    <tr><td><strong>außerhalb / innerhalb</strong></td><td>outside / inside of</td><td class="example">außerhalb der Stadt</td></tr>
+</table>
+
+<h3>🔄 TWO-WAY PREPOSITIONS (Wechselpräpositionen)</h3>
+<p><strong>in, auf, an, unter, über, vor, hinter, neben, zwischen</strong></p>
+<div class="rule-box">
+    <strong>MOVEMENT → Accusative</strong> (Wohin? Where to?) — <span class="example">Ich gehe <u>in den</u> Park.</span><br>
+    <strong>LOCATION → Dative</strong> (Wo? Where at?) — <span class="example">Ich sitze <u>in dem</u> Park.</span>
+</div>
+
+<h4>📝 Side-by-Side Contrast Examples (Movement vs. Location):</h4>
+<table class="compact">
+    <tr><th>Prep</th><th>Wohin? → ACC (movement) 🔴</th><th>Wo? → DAT (location) 🟢</th></tr>
+    <tr>
+        <td><strong>in</strong></td>
+        <td class="example"><span class="c-nom">Ich</span> <span class="c-verb">gehe</span> <span class="c-prep">in</span> <span class="c-acc">die Schule</span>. <br><small>(I go into the school.)</small></td>
+        <td class="example"><span class="c-nom">Ich</span> <span class="c-verb">bin</span> <span class="c-prep">in</span> <span class="c-dat">der Schule</span>. <br><small>(I am in the school.)</small></td>
+    </tr>
+    <tr>
+        <td><strong>auf</strong></td>
+        <td class="example"><span class="c-nom">Er</span> <span class="c-verb">legt</span> das Buch <span class="c-prep">auf</span> <span class="c-acc">den Tisch</span>. <br><small>(He puts the book onto the table.)</small></td>
+        <td class="example">Das Buch <span class="c-verb">liegt</span> <span class="c-prep">auf</span> <span class="c-dat">dem Tisch</span>. <br><small>(The book is on the table.)</small></td>
+    </tr>
+    <tr>
+        <td><strong>an</strong></td>
+        <td class="example"><span class="c-nom">Sie</span> <span class="c-verb">hängt</span> das Bild <span class="c-prep">an</span> <span class="c-acc">die Wand</span>. <br><small>(She hangs the picture on the wall.)</small></td>
+        <td class="example">Das Bild <span class="c-verb">hängt</span> <span class="c-prep">an</span> <span class="c-dat">der Wand</span>. <br><small>(The picture hangs on the wall.)</small></td>
+    </tr>
+    <tr>
+        <td><strong>unter</strong></td>
+        <td class="example">Die Katze <span class="c-verb">kriecht</span> <span class="c-prep">unter</span> <span class="c-acc">das Bett</span>. <br><small>(The cat crawls under the bed.)</small></td>
+        <td class="example">Die Katze <span class="c-verb">schläft</span> <span class="c-prep">unter</span> <span class="c-dat">dem Bett</span>. <br><small>(The cat sleeps under the bed.)</small></td>
+    </tr>
+    <tr>
+        <td><strong>vor</strong></td>
+        <td class="example"><span class="c-nom">Er</span> <span class="c-verb">stellt</span> sich <span class="c-prep">vor</span> <span class="c-acc">die Tür</span>. <br><small>(He positions himself in front of the door.)</small></td>
+        <td class="example"><span class="c-nom">Er</span> <span class="c-verb">steht</span> <span class="c-prep">vor</span> <span class="c-dat">der Tür</span>. <br><small>(He stands in front of the door.)</small></td>
+    </tr>
+    <tr>
+        <td><strong>neben</strong></td>
+        <td class="example"><span class="c-verb">Setz</span> dich <span class="c-prep">neben</span> <span class="c-acc">mich</span>! <br><small>(Sit down next to me!)</small></td>
+        <td class="example"><span class="c-nom">Er</span> <span class="c-verb">sitzt</span> <span class="c-prep">neben</span> <span class="c-dat">mir</span>. <br><small>(He sits next to me.)</small></td>
+    </tr>
+</table>
+<div class="mnemonic">🧠 <strong>Verb Pairs to Remember:</strong><br>
+• <strong>legen</strong> (to lay → ACC) vs. <strong>liegen</strong> (to lie → DAT)<br>
+• <strong>stellen</strong> (to place → ACC) vs. <strong>stehen</strong> (to stand → DAT)<br>
+• <strong>hängen</strong> (to hang up → ACC) vs. <strong>hängen</strong> (to be hanging → DAT)<br>
+• <strong>setzen</strong> (to set/seat → ACC) vs. <strong>sitzen</strong> (to sit → DAT)</div>
+
+<!-- ============ SECTION 5: ADJECTIVE ENDINGS (FULL SYSTEM) ============ -->
+<h2>5. THE COMPLETE ADJECTIVE ENDING ENGINE</h2>
+
+<div class="rule-box">
+    <strong>The Golden Principle:</strong> The case signal (R/N/M/S/E) MUST appear somewhere before the noun. Either the article carries it, or the adjective must.<br><br>
+    <strong>Step 1:</strong> Is there a <strong>definite article</strong> (der/die/das/dieser/jeder/welcher) already showing the case?<br>
+    → YES = <strong>WEAK endings</strong> (adjective relaxes: mostly -e or -en)<br><br>
+    <strong>Step 2:</strong> Is there an <strong>indefinite article</strong> (ein/kein/mein/dein...) that might NOT show the case signal?<br>
+    → YES = <strong>MIXED endings</strong> (adjective helps where ein has no ending)<br><br>
+    <strong>Step 3:</strong> Is there <strong>NO article at all?</strong><br>
+    → YES = <strong>STRONG endings</strong> (adjective carries the full case signal itself)
+</div>
+
+<h4>Complete Adjective Ending Tables:</h4>
+
+<h4>A) WEAK Endings (after der/die/das/dieser/jeder/welcher/alle)</h4>
+<table class="compact">
+    <tr><th></th><th>Masculine</th><th>Feminine</th><th>Neuter</th><th>Plural</th></tr>
+    <tr><td><strong>Nom</strong></td><td>-<strong>e</strong></td><td>-<strong>e</strong></td><td>-<strong>e</strong></td><td>-<strong>en</strong></td></tr>
+    <tr><td><strong>Acc</strong></td><td>-<strong>en</strong></td><td>-<strong>e</strong></td><td>-<strong>e</strong></td><td>-<strong>en</strong></td></tr>
+    <tr><td><strong>Dat</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td></tr>
+    <tr><td><strong>Gen</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td></tr>
+</table>
+<div class="mnemonic">🧠 <strong>Weak = "5x -e, everything else -en"</strong> → The 5 "-e" slots: Nom M/F/N + Acc F/N. All others = -en.</div>
+
+<h4>B) MIXED Endings (after ein/kein/mein/dein/sein/ihr/unser/euer)</h4>
+<table class="compact">
+    <tr><th></th><th>Masculine</th><th>Feminine</th><th>Neuter</th><th>Plural (kein/mein...)</th></tr>
+    <tr><td><strong>Nom</strong></td><td>-<strong>er</strong> ⚡</td><td>-<strong>e</strong></td><td>-<strong>es</strong> ⚡</td><td>-<strong>en</strong></td></tr>
+    <tr><td><strong>Acc</strong></td><td>-<strong>en</strong></td><td>-<strong>e</strong></td><td>-<strong>es</strong> ⚡</td><td>-<strong>en</strong></td></tr>
+    <tr><td><strong>Dat</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td></tr>
+    <tr><td><strong>Gen</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td><td>-<strong>en</strong></td></tr>
+</table>
+<div class="mnemonic">🧠 <strong>Mixed = Weak + 3 strong slots (⚡)</strong> where "ein" has NO ending: Nom M (ein_ → -er), Nom N (ein_ → -es), Acc N (ein_ → -es).</div>
+
+<h4>C) STRONG Endings (NO article at all)</h4>
+<table class="compact">
+    <tr><th></th><th>Masculine</th><th>Feminine</th><th>Neuter</th><th>Plural</th></tr>
+    <tr><td><strong>Nom</strong></td><td>-<strong>er</strong></td><td>-<strong>e</strong></td><td>-<strong>es</strong></td><td>-<strong>e</strong></td></tr>
+    <tr><td><strong>Acc</strong></td><td>-<strong>en</strong></td><td>-<strong>e</strong></td><td>-<strong>es</strong></td><td>-<strong>e</strong></td></tr>
+    <tr><td><strong>Dat</strong></td><td>-<strong>em</strong></td><td>-<strong>er</strong></td><td>-<strong>em</strong></td><td>-<strong>en</strong>*</td></tr>
+    <tr><td><strong>Gen</strong></td><td>-<strong>en</strong>*</td><td>-<strong>er</strong></td><td>-<strong>en</strong>*</td><td>-<strong>er</strong></td></tr>
+</table>
+<p class="compact">*Gen M/N and Dat Pl = -en (not the expected -es/-em) because the noun itself already shows -(e)s or -n.</p>
+<div class="mnemonic">🧠 <strong>Strong = basically the der/die/das endings mapped onto the adjective</strong> (with minor exceptions in Gen M/N).</div>
+
+<h4>Quick-Apply Examples:</h4>
+<table class="compact">
+    <tr><th>Type</th><th>Example</th><th>Logic</th></tr>
+    <tr><td>Weak, Nom M</td><td>der kalt<strong>e</strong> Kaffee</td><td>der shows case → weak → Nom = -e</td></tr>
+    <tr><td>Weak, Acc M</td><td>den kalt<strong>en</strong> Kaffee</td><td>den shows case → weak → Acc M = -en</td></tr>
+    <tr><td>Mixed, Nom M</td><td>ein kalt<strong>er</strong> Kaffee</td><td>ein has no ending → adjective takes -er</td></tr>
+    <tr><td>Mixed, Nom N</td><td>ein frisch<strong>es</strong> Bier</td><td>ein has no ending → adjective takes -es</td></tr>
+    <tr><td>Mixed, Acc M</td><td>einen kalt<strong>en</strong> Kaffee</td><td>einen shows case → same as weak = -en</td></tr>
+    <tr><td>Strong, Nom M</td><td>kalt<strong>er</strong> Kaffee</td><td>No article → adjective = deR → -er</td></tr>
+    <tr><td>Strong, Dat F</td><td>mit frisch<strong>er</strong> Milch</td><td>No article → adjective = deR (dat F) → -er</td></tr>
+</table>
+
+<!-- ============ SECTION 6: WORD ORDER ============ -->
+<h2>6. WORD ORDER — THE IRON RULES</h2>
+
+<h3>Rule 1: V2 — The Verb is ALWAYS Position 2 in Main Clauses</h3>
+<table class="compact">
+    <tr><th>Position 1</th><th>Position 2 (VERB)</th><th>Rest</th></tr>
+    <tr><td><span class="c-nom">Ich</span></td><td><span class="c-verb">gehe</span></td><td>heute in den Park.</td></tr>
+    <tr><td>Heute</td><td><span class="c-verb">gehe</span></td><td><span class="c-nom">ich</span> in den Park.</td></tr>
+    <tr><td><span class="c-prep">In</span> <span class="c-acc">den Park</span></td><td><span class="c-verb">gehe</span></td><td><span class="c-nom">ich</span> heute.</td></tr>
+</table>
+<div class="mnemonic">🧠 Whatever fills Position 1, the conjugated verb (<span class="c-verb">orange</span>) is GLUED to Position 2. The subject (<span class="c-nom">blue</span>) flips behind it if needed (inversion).</div>
+
+<h3>Rule 2: Verb-FINAL in Subordinate Clauses</h3>
+<p>After conjunctions like <strong>weil, dass, wenn, ob, obwohl, als, bevor, nachdem</strong> → conjugated verb flies to the END.</p>
+<table class="compact">
+    <tr><td>Main:</td><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">lerne</span> Deutsch, <span class="c-conj">weil</span> ich in Deutschland <span class="c-verb">arbeiten will</span>.</td></tr>
+    <tr><td>Main:</td><td class="example"><span class="c-nom">Er</span> <span class="c-verb">sagt</span>, <span class="c-conj">dass</span> er morgen <span class="c-verb">kommt</span>.</td></tr>
+    <tr><td>Main:</td><td class="example"><span class="c-conj">Wenn</span> ich Zeit <span class="c-verb">habe</span>, <span class="c-verb">lese</span> <span class="c-nom">ich</span> ein Buch.</td></tr>
+</table>
+
+<h3>Rule 3: TeKaMoLo (Time-Cause-Manner-Location)</h3>
+<p>When multiple details appear, order them: <strong>T</strong>emporal → <strong>Ka</strong>usal → <strong>Mo</strong>dal → <strong>Lo</strong>kal</p>
+<p class="example"><span class="c-nom">Ich</span> <span class="c-verb">fahre</span> <u>morgen</u> (T) <u>wegen der Arbeit</u> (Ka) <u>schnell</u> (Mo) <u>nach Berlin</u> (Lo).</p>
+
+<h3>Rule 4: Verb Bracket (Satzklammer)</h3>
+<p>Modal/auxiliary verb stays at Position 2; main verb (infinitive/participle) goes to the END.</p>
+<p class="example"><span class="c-nom">Ich</span> <span class="c-modal">will</span> morgen nach Berlin <span class="c-inf">fahren</span>. | <span class="c-nom">Ich</span> <span class="c-verb">habe</span> gestern ein Buch <span class="c-part">gelesen</span>.</p>
+
+<!-- ============ SECTION 7: VERB CONJUGATION ============ -->
+<h2>7. VERB CONJUGATION ENGINE</h2>
+
+<h3>A. Present Tense (Präsens)</h3>
+<table>
+    <tr><th>Subject</th><th>Ending</th><th>machen</th><th>arbeiten*</th></tr>
+    <tr><td>ich</td><td>-e</td><td>mache</td><td>arbeite</td></tr>
+    <tr><td>du</td><td>-st</td><td>machst</td><td>arbeit<u>e</u>st</td></tr>
+    <tr><td>er/sie/es</td><td>-t</td><td>macht</td><td>arbeit<u>e</u>t</td></tr>
+    <tr><td>wir</td><td>-en</td><td>machen</td><td>arbeiten</td></tr>
+    <tr><td>ihr</td><td>-t</td><td>macht</td><td>arbeit<u>e</u>t</td></tr>
+    <tr><td>sie/Sie</td><td>-en</td><td>machen</td><td>arbeiten</td></tr>
+</table>
+<div class="mnemonic">🧠 <strong>EST - TEN - TEN</strong> (read endings vertically) | *Buffer -e- after stems ending in -t/-d</div>
+
+<h3>B. Perfect Tense (Perfekt) — "Conversational Past"</h3>
+<div class="rule-box">
+    <strong>Formula:</strong> Subject + <strong>haben/sein</strong> (conjugated, Pos 2) + ... + <strong>Partizip II</strong> (END)<br><br>
+    <strong>Partizip II Formation:</strong><br>
+    • Regular: <strong>ge-</strong> + stem + <strong>-t</strong> → gemacht, gekauft, gearbeitet<br>
+    • Irregular: <strong>ge-</strong> + changed stem + <strong>-en</strong> → gegessen, geschrieben, gefahren<br>
+    • Separable: prefix + <strong>ge</strong> + stem + -t/-en → ein<strong>ge</strong>kauft, an<strong>ge</strong>rufen<br>
+    • Inseparable (be-, er-, ver-, ent-, emp-, ge-, zer-): NO ge- → besucht, verstanden, erzählt
+</div>
+
+<h4>HABEN vs. SEIN Selection:</h4>
+<table class="compact">
+    <tr><th>Use SEIN when:</th><th>Examples</th></tr>
+    <tr><td>Movement from A → B</td><td>Ich <strong>bin</strong> nach Berlin <strong>gefahren</strong>.</td></tr>
+    <tr><td>Change of state</td><td>Er <strong>ist</strong> eingeschlafen / gestorben / gewachsen.</td></tr>
+    <tr><td>sein, bleiben, werden, passieren</td><td>Ich <strong>bin</strong> zu Hause <strong>geblieben</strong>.</td></tr>
+    <tr class="highlight"><td>Everything else → HABEN</td><td>Ich <strong>habe</strong> das Buch <strong>gelesen</strong>.</td></tr>
+</table>
+
+<h3>C. Plusquamperfekt (Past Perfect — "had done")</h3>
+<div class="rule-box">
+    <strong>Formula:</strong> Subject + <strong>hatte/war</strong> (Präteritum of haben/sein) + ... + <strong>Partizip II</strong> (END)<br><br>
+    <strong>Use:</strong> For an action that happened BEFORE another past action. Often with <strong>nachdem, bevor, als</strong>.<br><br>
+    <strong>Same haben/sein rules as Perfekt apply!</strong>
+</div>
+
+<table>
+    <tr><th></th><th>hatte (had)</th><th>war (had been/gone)</th></tr>
+    <tr><td>ich</td><td>hatte</td><td>war</td></tr>
+    <tr><td>du</td><td>hattest</td><td>warst</td></tr>
+    <tr><td>er/sie/es</td><td>hatte</td><td>war</td></tr>
+    <tr><td>wir</td><td>hatten</td><td>waren</td></tr>
+    <tr><td>ihr</td><td>hattet</td><td>wart</td></tr>
+    <tr><td>sie/Sie</td><td>hatten</td><td>waren</td></tr>
+</table>
+
+<h4>Examples:</h4>
+<table class="compact">
+    <tr><th>German (color-coded)</th><th>English</th><th>Logic</th></tr>
+    <tr><td class="example"><span class="c-conj">Nachdem</span> <span class="c-nom">ich</span> <span class="c-part">gegessen</span> <span class="c-verb">hatte</span>, <span class="c-verb">ging</span> <span class="c-nom">ich</span> spazieren.</td><td>After I had eaten, I went for a walk.</td><td>Eating happened FIRST</td></tr>
+    <tr><td class="example"><span class="c-nom">Er</span> <span class="c-verb">war</span> müde, <span class="c-conj">weil</span> er schlecht <span class="c-part">geschlafen</span> <span class="c-verb">hatte</span>.</td><td>He was tired because he had slept badly.</td><td>Bad sleep came before tiredness</td></tr>
+    <tr><td class="example"><span class="c-conj">Nachdem</span> <span class="c-nom">sie</span> nach Berlin <span class="c-part">gefahren</span> <span class="c-verb">war</span>, <span class="c-verb">besuchte</span> sie das Museum.</td><td>After she had gone to Berlin, she visited the museum.</td><td>Movement → war</td></tr>
+    <tr><td class="example"><span class="c-conj">Bevor</span> <span class="c-nom">ich</span> <span class="c-verb">ankam</span>, <span class="c-verb">hatte</span> <span class="c-nom">er</span> schon alles <span class="c-part">vorbereitet</span>.</td><td>Before I arrived, he had already prepared everything.</td><td>Preparation happened first</td></tr>
+</table>
+
+<div class="mnemonic">🧠 <strong>"Nachdem" trigger:</strong> nachdem-clause = Plusquamperfekt, main clause = Präteritum/Perfekt.<br>
+<span class="example">Nachdem er <strong>aufgestanden war</strong>, frühstückte er.</span> (After he had gotten up, he ate breakfast.)</div>
+
+<div class="warning-box">
+    <strong>⚠️ Common Mistake:</strong><br>
+    <span class="wrong">Nachdem ich gegessen habe, ging ich spazieren.</span> (mixing Perfekt with Präteritum)<br>
+    <span class="correct">Nachdem ich gegessen hatte, ging ich spazieren.</span> (Plusquamperfekt + Präteritum ✓)
+</div>
+
+<h3>D. Simple Past (Präteritum) — For Writing & haben/sein/modals</h3>
+<table class="compact">
+    <tr><th></th><th>sein</th><th>haben</th><th>können</th><th>müssen</th><th>wollen</th></tr>
+    <tr><td>ich</td><td>war</td><td>hatte</td><td>konnte</td><td>musste</td><td>wollte</td></tr>
+    <tr><td>du</td><td>warst</td><td>hattest</td><td>konntest</td><td>musstest</td><td>wolltest</td></tr>
+    <tr><td>er/sie/es</td><td>war</td><td>hatte</td><td>konnte</td><td>musste</td><td>wollte</td></tr>
+    <tr><td>wir</td><td>waren</td><td>hatten</td><td>konnten</td><td>mussten</td><td>wollten</td></tr>
+    <tr><td>ihr</td><td>wart</td><td>hattet</td><td>konntet</td><td>musstet</td><td>wolltet</td></tr>
+    <tr><td>sie/Sie</td><td>waren</td><td>hatten</td><td>konnten</td><td>mussten</td><td>wollten</td></tr>
+</table>
+
+<h3>E. Future Tense</h3>
+<div class="rule-box">
+    <strong>werden</strong> (conjugated) + Infinitive (at END)<br>
+    <span class="example">Ich <strong>werde</strong> nächstes Jahr in Deutschland <strong>studieren</strong>.</span>
+</div>
+
+<!-- ============ SECTION 8: MODAL VERBS ============ -->
+<h2 class="page-break">8. MODAL VERB COMMAND CENTER</h2>
+<p>Modals take Position 2 (conjugated); the main verb goes to the END as infinitive.</p>
+
+<table>
+    <tr><th>Modal</th><th>Meaning</th><th>ich</th><th>du</th><th>er</th><th>wir</th><th>ihr</th><th>sie/Sie</th></tr>
+    <tr><td><strong>können</strong></td><td>can/able to</td><td>kann</td><td>kannst</td><td>kann</td><td>können</td><td>könnt</td><td>können</td></tr>
+    <tr><td><strong>müssen</strong></td><td>must/have to</td><td>muss</td><td>musst</td><td>muss</td><td>müssen</td><td>müsst</td><td>müssen</td></tr>
+    <tr><td><strong>dürfen</strong></td><td>may/allowed</td><td>darf</td><td>darfst</td><td>darf</td><td>dürfen</td><td>dürft</td><td>dürfen</td></tr>
+    <tr><td><strong>sollen</strong></td><td>should/supposed</td><td>soll</td><td>sollst</td><td>soll</td><td>sollen</td><td>sollt</td><td>sollen</td></tr>
+    <tr><td><strong>wollen</strong></td><td>want to</td><td>will</td><td>willst</td><td>will</td><td>wollen</td><td>wollt</td><td>wollen</td></tr>
+    <tr><td><strong>möchten</strong></td><td>would like</td><td>möchte</td><td>möchtest</td><td>möchte</td><td>möchten</td><td>möchtet</td><td>möchten</td></tr>
+</table>
+<div class="mnemonic">🧠 Pattern: ich/er forms are IDENTICAL (no -t!) and often lose the umlaut.</div>
+
+<h4>📝 Each Modal in a Real Sentence (with translation & explanation):</h4>
+<table class="compact">
+    <tr><th>Modal</th><th>Example Sentence (color-coded)</th><th>Translation</th><th>Nuance</th></tr>
+    <tr><td><strong>können</strong></td><td class="example"><span class="c-nom">Ich</span> <span class="c-modal">kann</span> Klavier <span class="c-inf">spielen</span>.</td><td>I can play piano.</td><td>Ability / skill</td></tr>
+    <tr><td><strong>können</strong></td><td class="example"><span class="c-modal">Kannst</span> <span class="c-nom">du</span> <span class="c-dat">mir</span> bitte <span class="c-inf">helfen</span>?</td><td>Can you please help me?</td><td>Informal request</td></tr>
+    <tr><td><strong>müssen</strong></td><td class="example"><span class="c-nom">Ich</span> <span class="c-modal">muss</span> morgen früh <span class="c-inf">aufstehen</span>.</td><td>I have to get up early tomorrow.</td><td>Necessity / obligation</td></tr>
+    <tr><td><strong>dürfen</strong></td><td class="example"><span class="c-modal">Darf</span> <span class="c-nom">ich</span> hier <span class="c-inf">rauchen</span>?</td><td>Am I allowed to smoke here?</td><td>Permission</td></tr>
+    <tr><td><strong>dürfen</strong></td><td class="example"><span class="c-nom">Du</span> <span class="c-modal">darfst</span> das <span class="c-neg">nicht</span> <span class="c-inf">machen</span>!</td><td>You must NOT do that!</td><td>darf nicht = prohibition!</td></tr>
+    <tr><td><strong>sollen</strong></td><td class="example">Der Arzt sagt, <span class="c-nom">ich</span> <span class="c-modal">soll</span> mehr Wasser <span class="c-inf">trinken</span>.</td><td>The doctor says I should drink more water.</td><td>Recommendation / duty</td></tr>
+    <tr><td><strong>wollen</strong></td><td class="example"><span class="c-nom">Wir</span> <span class="c-modal">wollen</span> nächstes Jahr nach Japan <span class="c-inf">fliegen</span>.</td><td>We want to fly to Japan next year.</td><td>Strong intention / desire</td></tr>
+    <tr><td><strong>möchten</strong></td><td class="example"><span class="c-nom">Ich</span> <span class="c-modal">möchte</span> <span class="c-acc">einen Kaffee</span> <span class="c-inf">bestellen</span>.</td><td>I would like to order a coffee.</td><td>Polite want (softer than wollen)</td></tr>
+</table>
+
+<div class="warning-box">
+    <strong>⚠️ Critical Difference: müssen nicht vs. dürfen nicht</strong><br>
+    • <span class="example">Du <strong>musst</strong> das <strong>nicht</strong> machen.</span> = You <strong>don't have to</strong> do that. (no obligation)<br>
+    • <span class="example">Du <strong>darfst</strong> das <strong>nicht</strong> machen.</span> = You <strong>must not</strong> do that. (forbidden!)<br>
+    These are OPPOSITE meanings — one of the most common errors!
+</div>
+
+<!-- ============ SECTION 9: NEGATION ============ -->
+<h2>9. NEGATION SYSTEM</h2>
+
+<div class="two-col">
+    <div class="section-box">
+        <h4>KEIN (negates nouns with ein/no article)</h4>
+        <ul>
+            <li>Ich habe <strong>einen</strong> Hund → Ich habe <strong>keinen</strong> Hund.</li>
+            <li>Ich trinke Kaffee → Ich trinke <strong>keinen</strong> Kaffee.</li>
+            <li>Kein declines exactly like ein!</li>
+        </ul>
+    </div>
+    <div class="section-box">
+        <h4>NICHT (negates everything else)</h4>
+        <ul>
+            <li>Before adjectives: Das ist <strong>nicht</strong> gut.</li>
+            <li>Before adverbs: Er singt <strong>nicht</strong> laut.</li>
+            <li>Before prepositional phrases: Ich gehe <strong>nicht</strong> in den Park.</li>
+            <li>At END for general verb negation: Ich schlafe <strong>nicht</strong>.</li>
+            <li>Before specific elements you negate.</li>
+        </ul>
+    </div>
+</div>
+
+<h4>📝 NICHT Placement — Detailed Examples:</h4>
+<table class="compact">
+    <tr><th>Rule</th><th>Example (color-coded)</th><th>Translation</th><th>Where is "nicht"?</th></tr>
+    <tr><td>Negate the whole verb</td><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">verstehe</span> das <span class="c-neg">nicht</span>.</td><td>I don't understand that.</td><td>At the END</td></tr>
+    <tr><td>Before an adjective</td><td class="example"><span class="c-nom">Er</span> <span class="c-verb">ist</span> <span class="c-neg">nicht</span> müde.</td><td>He is not tired.</td><td>Before "müde"</td></tr>
+    <tr><td>Before a prepositional phrase</td><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">gehe</span> <span class="c-neg">nicht</span> <span class="c-prep">in</span> <span class="c-acc">die Schule</span>.</td><td>I'm not going to school.</td><td>Before "in die Schule"</td></tr>
+    <tr><td>Before an adverb</td><td class="example"><span class="c-nom">Sie</span> <span class="c-verb">fährt</span> <span class="c-neg">nicht</span> schnell.</td><td>She doesn't drive fast.</td><td>Before "schnell"</td></tr>
+    <tr><td>Before a specific noun (with def. article)</td><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">meine</span> <span class="c-neg">nicht</span> <span class="c-acc">den Lehrer</span>.</td><td>I don't mean the teacher.</td><td>Before "den Lehrer"</td></tr>
+    <tr><td>With Perfekt (before Partizip)</td><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">habe</span> das Buch <span class="c-neg">nicht</span> <span class="c-part">gelesen</span>.</td><td>I haven't read the book.</td><td>Before Partizip II</td></tr>
+    <tr><td>With separable verb</td><td class="example"><span class="c-nom">Er</span> <span class="c-verb">ruft</span> mich <span class="c-neg">nicht</span> <span class="c-prefix">an</span>.</td><td>He doesn't call me.</td><td>Before the prefix</td></tr>
+</table>
+
+<h4>📝 KEIN in All Cases:</h4>
+<table class="compact">
+    <tr><th>Case</th><th>Example</th><th>Translation</th></tr>
+    <tr><td>Nom M</td><td class="example"><strong>Kein</strong> Student war da.</td><td>No student was there.</td></tr>
+    <tr><td>Acc M</td><td class="example">Ich habe <strong>keinen</strong> Hunger.</td><td>I'm not hungry.</td></tr>
+    <tr><td>Acc F</td><td class="example">Er hat <strong>keine</strong> Ahnung.</td><td>He has no idea.</td></tr>
+    <tr><td>Dat M</td><td class="example">Ich fahre mit <strong>keinem</strong> Bus.</td><td>I'm not going by any bus.</td></tr>
+    <tr><td>Nom Pl</td><td class="example"><strong>Keine</strong> Kinder spielen draußen.</td><td>No children are playing outside.</td></tr>
+</table>
+
+<!-- ============ SECTION 10: PRONOUNS ============ -->
+<h2>10. PRONOUN CASE CHART</h2>
+
+<table>
+    <tr><th>Nominative</th><th>Accusative</th><th>Dative</th><th>English</th></tr>
+    <tr><td>ich</td><td><strong>mich</strong></td><td><strong>mir</strong></td><td>I/me/to me</td></tr>
+    <tr><td>du</td><td><strong>dich</strong></td><td><strong>dir</strong></td><td>you (inf)</td></tr>
+    <tr><td>er</td><td><strong>ihn</strong></td><td><strong>ihm</strong></td><td>he/him</td></tr>
+    <tr><td>sie</td><td><strong>sie</strong></td><td><strong>ihr</strong></td><td>she/her</td></tr>
+    <tr><td>es</td><td><strong>es</strong></td><td><strong>ihm</strong></td><td>it</td></tr>
+    <tr><td>wir</td><td><strong>uns</strong></td><td><strong>uns</strong></td><td>we/us</td></tr>
+    <tr><td>ihr</td><td><strong>euch</strong></td><td><strong>euch</strong></td><td>you all</td></tr>
+    <tr><td>sie/Sie</td><td><strong>sie/Sie</strong></td><td><strong>ihnen/Ihnen</strong></td><td>they-formal/them</td></tr>
+</table>
+<div class="mnemonic">🧠 <strong>Acc:</strong> mich-dich-ihn-sie-es-uns-euch-sie | <strong>Dat:</strong> mir-dir-ihm-ihr-ihm-uns-euch-ihnen</div>
+
+<h4>📝 Pronouns in Action — Full Sentence Examples:</h4>
+<table class="compact">
+    <tr><th>Case</th><th>Sentence</th><th>Translation</th><th>Why?</th></tr>
+    <tr><td>Nom</td><td class="example"><strong>Er</strong> ist mein Bruder.</td><td>He is my brother.</td><td>Subject</td></tr>
+    <tr><td>Acc</td><td class="example">Ich sehe <strong>ihn</strong> jeden Tag.</td><td>I see him every day.</td><td>Direct object of "sehen"</td></tr>
+    <tr><td>Acc</td><td class="example">Das Geschenk ist für <strong>dich</strong>.</td><td>The gift is for you.</td><td>"für" forces Accusative</td></tr>
+    <tr><td>Dat</td><td class="example">Ich helfe <strong>ihr</strong> bei der Arbeit.</td><td>I help her with the work.</td><td>"helfen" forces Dative</td></tr>
+    <tr><td>Dat</td><td class="example">Er gibt <strong>mir</strong> das Buch.</td><td>He gives me the book.</td><td>Indirect object (to whom?)</td></tr>
+    <tr><td>Dat</td><td class="example">Komm mit <strong>uns</strong>!</td><td>Come with us!</td><td>"mit" forces Dative</td></tr>
+    <tr><td>Acc</td><td class="example">Ich liebe <strong>dich</strong>.</td><td>I love you.</td><td>Direct object of "lieben"</td></tr>
+    <tr><td>Dat</td><td class="example">Wie geht es <strong>Ihnen</strong>?</td><td>How are you? (formal)</td><td>"es geht" + Dative person</td></tr>
+</table>
+
+<!-- ============ SECTION 11: CONNECTORS ============ -->
+<h2>11. CONNECTORS & CONJUNCTIONS</h2>
+
+<table class="compact">
+    <tr><th>Type</th><th>Word Order Effect</th><th>Conjunctions</th></tr>
+    <tr class="success">
+        <td><strong>Coordinating</strong> (ADUSO)</td>
+        <td>NO change (normal V2)</td>
+        <td><strong>a</strong>ber, <strong>d</strong>enn, <strong>u</strong>nd, <strong>s</strong>ondern, <strong>o</strong>der</td>
+    </tr>
+    <tr class="danger">
+        <td><strong>Subordinating</strong></td>
+        <td>Verb goes to END</td>
+        <td>weil, dass, wenn, ob, obwohl, als, bevor, nachdem, damit, während</td>
+    </tr>
+    <tr class="highlight">
+        <td><strong>Adverbial</strong></td>
+        <td>Verb-Subject INVERSION (V2!)</td>
+        <td>deshalb, trotzdem, dann, danach, außerdem, jedoch, deswegen</td>
+    </tr>
+</table>
+
+<p><strong>Examples:</strong></p>
+<ul>
+    <li class="example"><span class="c-nom">Ich</span> <span class="c-verb">lerne</span> Deutsch, <span class="c-conj">und</span> <span class="c-nom">ich</span> <span class="c-verb">spreche</span> Englisch. (no change)</li>
+    <li class="example"><span class="c-nom">Ich</span> <span class="c-verb">lerne</span> Deutsch, <span class="c-conj">weil</span> ich in Deutschland arbeiten <span class="c-verb">will</span>. (verb → end)</li>
+    <li class="example"><span class="c-nom">Ich</span> <span class="c-verb">bin</span> müde. <span class="c-conj">Deshalb</span> <span class="c-verb">gehe</span> <span class="c-nom">ich</span> ins Bett. (inversion: verb before subject)</li>
+</ul>
+
+<div class="warning-box">
+    <strong>⚠️ CRITICAL TRAP: "trotzdem" vs. "obwohl"</strong><br>
+    Both mean "although/despite that" BUT they have <strong>completely different word order!</strong><br><br>
+    • <strong>obwohl</strong> = subordinating conjunction → verb to END:<br>
+    <span class="example"><span class="c-nom">Ich</span> <span class="c-verb">gehe</span> spazieren, <span class="c-conj">obwohl</span> es <span class="c-verb">regnet</span>.</span> (verb at end ✓)<br><br>
+    • <strong>trotzdem</strong> = adverbial connector → takes Position 1, verb stays Position 2 (INVERSION):<br>
+    <span class="example">Es regnet. <span class="c-conj">Trotzdem</span> <span class="c-verb">gehe</span> <span class="c-nom">ich</span> spazieren.</span> (verb in Pos 2 ✓)<br><br>
+    <span class="wrong">Es regnet. Trotzdem ich gehe spazieren.</span> ← WRONG!<br>
+    <span class="wrong">Ich gehe spazieren, trotzdem es regnet.</span> ← WRONG! (trotzdem is NOT a subordinating conjunction)
+</div>
+
+<!-- ============ SECTION 12: REFLEXIVE VERBS ============ -->
+<h2>12. REFLEXIVE VERBS</h2>
+<div class="rule-box">
+    Reflexive pronoun = Accusative (mich/dich/sich/uns/euch/sich) unless verb demands Dative.<br>
+    <strong>Rule:</strong> If there's ANOTHER accusative object in the sentence → reflexive becomes Dative.
+</div>
+
+<h4>📝 Reflexive Pronouns by Case:</h4>
+<table class="compact">
+    <tr><th>Subject</th><th>Accusative Reflexive</th><th>Dative Reflexive</th></tr>
+    <tr><td>ich</td><td>mich</td><td>mir</td></tr>
+    <tr><td>du</td><td>dich</td><td>dir</td></tr>
+    <tr><td>er/sie/es</td><td>sich</td><td>sich</td></tr>
+    <tr><td>wir</td><td>uns</td><td>uns</td></tr>
+    <tr><td>ihr</td><td>euch</td><td>euch</td></tr>
+    <tr><td>sie/Sie</td><td>sich</td><td>sich</td></tr>
+</table>
+
+<h4>📝 Examples — Accusative vs. Dative Reflexive:</h4>
+<table class="compact">
+    <tr><th>Type</th><th>Sentence (color-coded)</th><th>Translation</th><th>Explanation</th></tr>
+    <tr><td>Acc</td><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">wasche</span> <span class="c-refl">mich</span>.</td><td>I wash myself.</td><td>No other Acc object → reflexive = Acc</td></tr>
+    <tr><td>Dat</td><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">wasche</span> <span class="c-refl">mir</span> <span class="c-acc">die Hände</span>.</td><td>I wash my hands.</td><td>"die Hände" is Acc object → reflexive becomes Dat</td></tr>
+    <tr><td>Acc</td><td class="example"><span class="c-nom">Er</span> <span class="c-verb">setzt</span> <span class="c-refl">sich</span> <span class="c-prep">auf</span> <span class="c-acc">den Stuhl</span>.</td><td>He sits down on the chair.</td><td>No other Acc object → sich = Acc</td></tr>
+    <tr><td>Acc</td><td class="example"><span class="c-nom">Wir</span> <span class="c-verb">freuen</span> <span class="c-refl">uns</span> <span class="c-prep">auf</span> <span class="c-acc">die Ferien</span>.</td><td>We look forward to the vacation.</td><td>sich freuen auf + Acc</td></tr>
+    <tr><td>Dat</td><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">putze</span> <span class="c-refl">mir</span> <span class="c-acc">die Zähne</span>.</td><td>I brush my teeth.</td><td>"die Zähne" is Acc → reflexive = Dat</td></tr>
+    <tr><td>Acc</td><td class="example"><span class="c-nom">Sie</span> <span class="c-verb">erinnert</span> <span class="c-refl">sich</span> <span class="c-prep">an</span> <span class="c-acc">den Tag</span>.</td><td>She remembers the day.</td><td>sich erinnern an + Acc</td></tr>
+    <tr><td>Dat</td><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">stelle</span> <span class="c-refl">mir</span> <span class="c-acc">das</span> vor.</td><td>I imagine that.</td><td>sich (Dat) etwas vorstellen</td></tr>
+    <tr><td>Acc</td><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">fühle</span> <span class="c-refl">mich</span> krank.</td><td>I feel sick.</td><td>sich fühlen = always Acc</td></tr>
+</table>
+
+<p><strong>Common reflexive verbs:</strong> sich freuen (auf/über), sich erinnern (an), sich vorstellen, sich fühlen, sich treffen, sich entscheiden, sich befinden, sich interessieren (für), sich beeilen, sich ausruhen, sich beschweren (über)</p>
+
+<div class="mnemonic">🧠 <strong>Quick Test:</strong> Is there a body part or separate object being acted on? → YES = Dative reflexive. NO = Accusative reflexive.</div>
+
+<!-- ============ SECTION 13: SEPARABLE VERBS ============ -->
+<h2>13. SEPARABLE & INSEPARABLE VERBS</h2>
+
+<div class="two-col">
+    <div class="section-box">
+        <h4>✂️ SEPARABLE (stressed prefix)</h4>
+        <p>Prefix detaches → goes to END</p>
+        <p><strong>Prefixes:</strong> an, auf, aus, ein, mit, vor, zu, ab, zurück, weg, her, hin</p>
+        <p class="example">Ich <strong>rufe</strong> dich morgen <strong>an</strong>.<br>
+        Perfekt: Ich habe dich <strong>angerufen</strong>.</p>
+    </div>
+    <div class="section-box">
+        <h4>🔒 INSEPARABLE (unstressed prefix)</h4>
+        <p>Prefix stays attached, NO ge- in Partizip II</p>
+        <p><strong>Prefixes:</strong> be-, emp-, ent-, er-, ge-, miss-, ver-, zer-</p>
+        <p class="example">Ich <strong>verstehe</strong> dich.<br>
+        Perfekt: Ich habe dich <strong>verstanden</strong>.</p>
+    </div>
+</div>
+
+<h4>📝 Separable Verbs in Different Contexts:</h4>
+<table class="compact">
+    <tr><th>Context</th><th>Example (color-coded)</th><th>Translation</th><th>Rule</th></tr>
+    <tr><td>Present tense</td><td class="example"><span class="c-nom">Der Zug</span> <span class="c-verb">fährt</span> um 8 Uhr <span class="c-prefix">ab</span>.</td><td>The train departs at 8.</td><td>Prefix → end</td></tr>
+    <tr><td>Modal verb</td><td class="example"><span class="c-nom">Ich</span> <span class="c-modal">muss</span> früh <span class="c-inf"><span class="c-prefix">auf</span>stehen</span>.</td><td>I have to get up early.</td><td>With modal → stays together at end</td></tr>
+    <tr><td>Perfekt</td><td class="example"><span class="c-nom">Er</span> <span class="c-verb">hat</span> das Licht <span class="c-part"><span class="c-prefix">aus</span>gemacht</span>.</td><td>He turned off the light.</td><td>prefix + ge + stem + t</td></tr>
+    <tr><td>Subordinate clause</td><td class="example">..., <span class="c-conj">weil</span> er morgen früh <span class="c-verb"><span class="c-prefix">auf</span>steht</span>.</td><td>...because he gets up early tomorrow.</td><td>In sub. clause → reunited at end</td></tr>
+    <tr><td>zu + Infinitive</td><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">versuche</span>, früh <span class="c-prefix">auf</span>zu<span class="c-inf">stehen</span>.</td><td>I try to get up early.</td><td>zu goes BETWEEN: auf-zu-stehen</td></tr>
+    <tr><td>Imperative</td><td class="example"><span class="c-verb">Mach</span> bitte das Fenster <span class="c-prefix">auf</span>!</td><td>Please open the window!</td><td>Prefix → end in commands too</td></tr>
+</table>
+
+<div class="mnemonic">🧠 <strong>Inseparable verbs = no ge- in Partizip II:</strong><br>
+besuchen → <strong>besucht</strong> (NOT gebesucht) | verstehen → <strong>verstanden</strong> | erzählen → <strong>erzählt</strong> | empfehlen → <strong>empfohlen</strong></div>
+
+<!-- ============ SECTION 14: VERBS WITH CASES ============ -->
+<h2>14. VERBS THAT FORCE A SPECIFIC CASE</h2>
+
+<div class="two-col">
+    <div class="section-box">
+        <h4>Verbs + DATIVE (receiver)</h4>
+        <ul>
+            <li>helfen (help)</li>
+            <li>danken (thank)</li>
+            <li>gehören (belong to)</li>
+            <li>gefallen (to please)</li>
+            <li>glauben (believe)</li>
+            <li>folgen (follow)</li>
+            <li>antworten (answer)</li>
+            <li>gratulieren (congratulate)</li>
+            <li>schmecken (taste good)</li>
+        </ul>
+    </div>
+    <div class="section-box">
+        <h4>Verbs + ACC + DAT (give-type)</h4>
+        <ul>
+            <li>geben (give)</li>
+            <li>schenken (gift)</li>
+            <li>zeigen (show)</li>
+            <li>erklären (explain)</li>
+            <li>schicken (send)</li>
+            <li>bringen (bring)</li>
+            <li>empfehlen (recommend)</li>
+        </ul>
+    </div>
+</div>
+
+<h4>📝 Dative Verbs in Sentences (these look like they should be Acc — but they're NOT!):</h4>
+<table class="compact">
+    <tr><th>Verb</th><th>Example</th><th>Translation</th><th>Common Mistake</th></tr>
+    <tr><td>helfen</td><td class="example">Ich helfe <strong>meinem Bruder</strong>.</td><td>I help my brother.</td><td><span class="wrong">Ich helfe meinen Bruder</span></td></tr>
+    <tr><td>danken</td><td class="example">Ich danke <strong>dir</strong> für alles.</td><td>I thank you for everything.</td><td><span class="wrong">Ich danke dich</span></td></tr>
+    <tr><td>gefallen</td><td class="example">Das Kleid gefällt <strong>mir</strong>.</td><td>I like the dress. (lit: The dress pleases me)</td><td><span class="wrong">Das Kleid gefällt mich</span></td></tr>
+    <tr><td>gehören</td><td class="example">Das Buch gehört <strong>dem Lehrer</strong>.</td><td>The book belongs to the teacher.</td><td><span class="wrong">...gehört den Lehrer</span></td></tr>
+    <tr><td>glauben</td><td class="example">Ich glaube <strong>ihm</strong> nicht.</td><td>I don't believe him.</td><td><span class="wrong">Ich glaube ihn nicht</span></td></tr>
+    <tr><td>folgen</td><td class="example">Der Hund folgt <strong>seinem Besitzer</strong>.</td><td>The dog follows its owner.</td><td><span class="wrong">...folgt seinen Besitzer</span></td></tr>
+    <tr><td>antworten</td><td class="example">Er antwortet <strong>dem Lehrer</strong>.</td><td>He answers the teacher.</td><td><span class="wrong">...antwortet den Lehrer</span></td></tr>
+    <tr><td>schmecken</td><td class="example">Die Pizza schmeckt <strong>den Kindern</strong>.</td><td>The children like the pizza. (lit: tastes good to them)</td><td><span class="wrong">...schmeckt die Kinder</span></td></tr>
+</table>
+
+<h4>📝 Double-Object Verbs (DAT person + ACC thing):</h4>
+<table class="compact">
+    <tr><th>Sentence (color-coded)</th><th>Translation</th><th>Analysis</th></tr>
+    <tr><td class="example"><span class="c-nom">Ich</span> <span class="c-verb">gebe</span> <span class="c-dat">dem Mann</span> <span class="c-acc">das Buch</span>.</td><td>I give the man the book.</td><td><span class="c-dat">dem Mann</span> (Dat=to whom) + <span class="c-acc">das Buch</span> (Acc=what)</td></tr>
+    <tr><td class="example"><span class="c-nom">Sie</span> <span class="c-verb">zeigt</span> <span class="c-dat">ihrer Mutter</span> <span class="c-acc">die Fotos</span>.</td><td>She shows her mother the photos.</td><td><span class="c-dat">ihrer Mutter</span> (Dat) + <span class="c-acc">die Fotos</span> (Acc)</td></tr>
+    <tr><td class="example"><span class="c-nom">Er</span> <span class="c-verb">schenkt</span> <span class="c-dat">seiner Freundin</span> <span class="c-acc">einen Ring</span>.</td><td>He gives his girlfriend a ring.</td><td><span class="c-dat">seiner Freundin</span> (Dat) + <span class="c-acc">einen Ring</span> (Acc)</td></tr>
+    <tr><td class="example"><span class="c-nom">Der Lehrer</span> <span class="c-verb">erklärt</span> <span class="c-dat">den Schülern</span> <span class="c-acc">die Regel</span>.</td><td>The teacher explains the rule to the students.</td><td><span class="c-dat">den Schülern</span> (Dat Pl) + <span class="c-acc">die Regel</span> (Acc)</td></tr>
+</table>
+<div class="mnemonic">🧠 <strong>Word Order Rule:</strong> Dative (person) comes BEFORE Accusative (thing).<br>
+But if both are pronouns: Accusative comes FIRST → <span class="example">Ich gebe <strong>es ihm</strong>.</span> (NOT: ihm es)</div>
+
+<!-- ============ SECTION 15: COMPARISON & IRREGULAR ============ -->
+<h2>15. COMPARISON (Komparativ & Superlativ) + IRREGULAR FORMS</h2>
+
+<div class="rule-box">
+    <strong>Regular Pattern:</strong><br>
+    • <strong>Komparativ:</strong> Adjective + <strong>-er</strong> (+ als for comparison)<br>
+    • <strong>Superlativ:</strong> <strong>am</strong> + Adjective + <strong>-sten</strong> (predicative) OR <strong>der/die/das</strong> + Adj + <strong>-ste</strong> (attributive)<br><br>
+    <span class="example">schnell → schnell<strong>er</strong> → am schnell<strong>sten</strong></span><br>
+    <span class="example">Berlin ist <strong>größer als</strong> München. | Berlin ist <strong>am größten</strong>.</span>
+</div>
+
+<h4>⚠️ IRREGULAR COMPARISONS (Must Memorize!)</h4>
+<table>
+    <tr><th>Grundform</th><th>Komparativ</th><th>Superlativ</th><th>English</th></tr>
+    <tr class="danger"><td><strong>gut</strong></td><td><strong>besser</strong></td><td>am <strong>besten</strong></td><td>good → better → best</td></tr>
+    <tr class="danger"><td><strong>viel</strong></td><td><strong>mehr</strong></td><td>am <strong>meisten</strong></td><td>much → more → most</td></tr>
+    <tr class="danger"><td><strong>gern</strong></td><td><strong>lieber</strong></td><td>am <strong>liebsten</strong></td><td>gladly → rather → most gladly</td></tr>
+    <tr class="danger"><td><strong>hoch</strong></td><td><strong>höher</strong></td><td>am <strong>höchsten</strong></td><td>high → higher → highest</td></tr>
+    <tr class="danger"><td><strong>nah</strong></td><td><strong>näher</strong></td><td>am <strong>nächsten</strong></td><td>near → nearer → nearest</td></tr>
+    <tr><td><strong>groß</strong></td><td>größer</td><td>am größten</td><td>big (umlaut!)</td></tr>
+    <tr><td><strong>alt</strong></td><td>älter</td><td>am ältesten</td><td>old (umlaut!)</td></tr>
+    <tr><td><strong>jung</strong></td><td>jünger</td><td>am jüngsten</td><td>young (umlaut!)</td></tr>
+    <tr><td><strong>kalt</strong></td><td>kälter</td><td>am kältesten</td><td>cold (umlaut!)</td></tr>
+    <tr><td><strong>kurz</strong></td><td>kürzer</td><td>am kürzesten</td><td>short (umlaut!)</td></tr>
+    <tr><td><strong>lang</strong></td><td>länger</td><td>am längsten</td><td>long (umlaut!)</td></tr>
+    <tr><td><strong>stark</strong></td><td>stärker</td><td>am stärksten</td><td>strong (umlaut!)</td></tr>
+    <tr><td><strong>dumm</strong></td><td>dümmer</td><td>am dümmsten</td><td>stupid (umlaut!)</td></tr>
+</table>
+
+<div class="mnemonic">
+    🧠 <strong>Umlaut Rule:</strong> Most one-syllable adjectives with a/o/u get an umlaut in comparative/superlative (alt→älter, groß→größer, kurz→kürzer).<br>
+    🧠 <strong>The Big 3 Irregulars:</strong> gut/besser/besten • viel/mehr/meisten • gern/lieber/liebsten — completely change stem!
+</div>
+
+<h4>Comparison Structures:</h4>
+<table class="compact">
+    <tr><th>Structure</th><th>Example</th></tr>
+    <tr><td>A ist <strong>so ... wie</strong> B (as...as)</td><td class="example">Er ist <strong>so groß wie</strong> ich.</td></tr>
+    <tr><td>A ist <strong>Komparativ + als</strong> B (more...than)</td><td class="example">Sie ist <strong>klüger als</strong> er.</td></tr>
+    <tr><td>A ist <strong>am + Superlativ</strong> (the most)</td><td class="example">Dieses Buch ist <strong>am interessantesten</strong>.</td></tr>
+    <tr><td>A ist der/die/das <strong>Superlativ + -ste</strong></td><td class="example">Sie ist die <strong>klügste</strong> Studentin.</td></tr>
+    <tr><td><strong>je ... desto/umso ...</strong> (the more...the more)</td><td class="example"><strong>Je mehr</strong> ich übe, <strong>desto besser</strong> werde ich.</td></tr>
+    <tr><td><strong>immer + Komparativ</strong> (more and more)</td><td class="example">Es wird <strong>immer kälter</strong>.</td></tr>
+</table>
+
+<div class="warning-box">
+    <strong>⚠️ Attributive comparatives still need adjective endings!</strong><br>
+    <span class="example">ein größer<strong>es</strong> Haus (a bigger house — mixed, Nom N)</span><br>
+    <span class="example">die besser<strong>e</strong> Lösung (the better solution — weak, Nom F)</span><br>
+    <span class="example">mit einem älter<strong>en</strong> Mann (with an older man — mixed, Dat M)</span>
+</div>
+
+<!-- ============ SECTION 16: CONDITIONAL ============ -->
+<h2>16. KONJUNKTIV II (Would/Could — Polite & Hypothetical)</h2>
+
+<table class="compact">
+    <tr><th></th><th>würde + Inf. (would)</th><th>hätte (would have)</th><th>wäre (would be)</th><th>könnte (could)</th></tr>
+    <tr><td>ich</td><td>würde ... machen</td><td>hätte</td><td>wäre</td><td>könnte</td></tr>
+    <tr><td>du</td><td>würdest ... machen</td><td>hättest</td><td>wärst</td><td>könntest</td></tr>
+    <tr><td>er/sie/es</td><td>würde ... machen</td><td>hätte</td><td>wäre</td><td>könnte</td></tr>
+    <tr><td>wir</td><td>würden ... machen</td><td>hätten</td><td>wären</td><td>könnten</td></tr>
+</table>
+<div class="rule-box">
+    <strong>If-Then:</strong> Wenn ich reich <strong>wäre</strong>, <strong>würde</strong> ich ein Haus <strong>kaufen</strong>.<br>
+    <strong>Polite:</strong> <strong>Könnten</strong> Sie mir bitte <strong>helfen</strong>? | Ich <strong>hätte</strong> gern einen Kaffee.
+</div>
+
+<h4>📝 Real-Life Examples by Category:</h4>
+<table class="compact">
+    <tr><th>Use</th><th>Example</th><th>Translation</th></tr>
+    <tr><td><strong>Hypothetical (if...would)</strong></td><td class="example">Wenn ich mehr Zeit <strong>hätte</strong>, <strong>würde</strong> ich Sport <strong>machen</strong>.</td><td>If I had more time, I would do sports.</td></tr>
+    <tr><td><strong>Hypothetical</strong></td><td class="example">Wenn ich du <strong>wäre</strong>, <strong>würde</strong> ich das nicht <strong>sagen</strong>.</td><td>If I were you, I wouldn't say that.</td></tr>
+    <tr><td><strong>Unreal wish</strong></td><td class="example">Ich <strong>wünschte</strong>, ich <strong>könnte</strong> fliegen.</td><td>I wish I could fly.</td></tr>
+    <tr><td><strong>Polite request</strong></td><td class="example"><strong>Könnten</strong> Sie das bitte <strong>wiederholen</strong>?</td><td>Could you please repeat that?</td></tr>
+    <tr><td><strong>Polite request</strong></td><td class="example"><strong>Würden</strong> Sie bitte das Fenster <strong>öffnen</strong>?</td><td>Would you please open the window?</td></tr>
+    <tr><td><strong>Polite order</strong></td><td class="example">Ich <strong>hätte</strong> gern ein Stück Kuchen.</td><td>I would like a piece of cake.</td></tr>
+    <tr><td><strong>Suggestion</strong></td><td class="example">An deiner Stelle <strong>würde</strong> ich zum Arzt <strong>gehen</strong>.</td><td>In your place, I would go to the doctor.</td></tr>
+    <tr><td><strong>Regret</strong></td><td class="example">Ich <strong>hätte</strong> das nicht <strong>gemacht</strong>.</td><td>I wouldn't have done that.</td></tr>
+</table>
+
+<!-- ============ SECTION 17: RELATIVE CLAUSES ============ -->
+<h2>17. RELATIVE CLAUSES</h2>
+<div class="rule-box">
+    Relative pronoun = definite article (der/die/das/die) matching the <strong>gender</strong> of the noun BUT taking the <strong>case</strong> required by its role in the relative clause. Verb goes to END.
+</div>
+<table class="compact">
+    <tr><th>Case</th><th>M</th><th>F</th><th>N</th><th>Pl</th></tr>
+    <tr><td>Nom</td><td>der</td><td>die</td><td>das</td><td>die</td></tr>
+    <tr><td>Acc</td><td><strong>den</strong></td><td>die</td><td>das</td><td>die</td></tr>
+    <tr><td>Dat</td><td><strong>dem</strong></td><td><strong>der</strong></td><td><strong>dem</strong></td><td><strong>denen</strong></td></tr>
+    <tr><td>Gen</td><td><strong>dessen</strong></td><td><strong>deren</strong></td><td><strong>dessen</strong></td><td><strong>deren</strong></td></tr>
+</table>
+
+<h4>📝 Examples for EACH case (with step-by-step logic):</h4>
+<table class="compact">
+    <tr><th>Case</th><th>Sentence (color-coded)</th><th>Translation</th><th>Logic</th></tr>
+    <tr>
+        <td><strong>Nom</strong></td>
+        <td class="example"><span class="c-nom">Der Mann</span>, <span class="c-nom">der</span> hier <span class="c-verb">wohnt</span>, ist nett.</td>
+        <td>The man who lives here is nice.</td>
+        <td>Mann = M. Who lives? → der (Nom M)</td>
+    </tr>
+    <tr>
+        <td><strong>Nom</strong></td>
+        <td class="example"><span class="c-nom">Die Frau</span>, <span class="c-nom">die</span> Deutsch <span class="c-verb">spricht</span>, kommt aus Berlin.</td>
+        <td>The woman who speaks German comes from Berlin.</td>
+        <td>Frau = F. Who speaks? → die (Nom F)</td>
+    </tr>
+    <tr>
+        <td><strong>Acc</strong></td>
+        <td class="example">Das Buch, <span class="c-acc">das</span> ich <span class="c-verb">lese</span>, ist spannend.</td>
+        <td>The book that I'm reading is exciting.</td>
+        <td>Buch = N. What do I read? → das (Acc N)</td>
+    </tr>
+    <tr>
+        <td><strong>Acc</strong></td>
+        <td class="example">Der Film, <span class="c-acc">den</span> wir gesehen <span class="c-verb">haben</span>, war gut.</td>
+        <td>The movie that we saw was good.</td>
+        <td>Film = M. What did we see? → den (Acc M)</td>
+    </tr>
+    <tr>
+        <td><strong>Dat</strong></td>
+        <td class="example">Der Freund, <span class="c-dat">dem</span> ich geholfen <span class="c-verb">habe</span>, dankt mir.</td>
+        <td>The friend whom I helped thanks me.</td>
+        <td>Freund = M. helfen + Dat → dem (Dat M)</td>
+    </tr>
+    <tr>
+        <td><strong>Dat</strong></td>
+        <td class="example">Die Kollegin, <span class="c-dat">der</span> ich das Buch gegeben <span class="c-verb">habe</span>, ist nett.</td>
+        <td>The colleague to whom I gave the book is nice.</td>
+        <td>Kollegin = F. To whom? → der (Dat F)</td>
+    </tr>
+    <tr>
+        <td><strong>Dat Pl</strong></td>
+        <td class="example">Die Kinder, <span class="c-prep">mit</span> <span class="c-dat">denen</span> ich <span class="c-verb">spiele</span>, sind lustig.</td>
+        <td>The children with whom I play are funny.</td>
+        <td>Kinder = Pl. mit + Dat → denen (Dat Pl)</td>
+    </tr>
+    <tr>
+        <td><strong>Gen</strong></td>
+        <td class="example">Der Mann, <span class="c-gen">dessen</span> Auto rot <span class="c-verb">ist</span>, ist mein Nachbar.</td>
+        <td>The man whose car is red is my neighbor.</td>
+        <td>Mann = M. Whose car? → dessen (Gen M)</td>
+    </tr>
+    <tr>
+        <td><strong>Gen</strong></td>
+        <td class="example">Die Frau, <span class="c-gen">deren</span> Kinder hier <span class="c-verb">spielen</span>, ist Ärztin.</td>
+        <td>The woman whose children play here is a doctor.</td>
+        <td>Frau = F. Whose children? → deren (Gen F)</td>
+    </tr>
+</table>
+<div class="mnemonic">🧠 <strong>2-Step Process:</strong> 1) Find the noun's gender (der Mann = M). 2) Ask: What role does the pronoun play INSIDE the relative clause? → That gives you the case. Combine gender + case = correct pronoun.</div>
+
+<!-- ============ SECTION 18: VERB + PREPOSITION ============ -->
+<h2>18. VERB + PREPOSITION FIXED COMBINATIONS</h2>
+<p>These are <strong>fixed marriages</strong> — you cannot guess them, you must memorize the pair + case.</p>
+
+<div class="two-col">
+    <div class="section-box">
+        <h4>+ Accusative</h4>
+        <table class="compact">
+            <tr><td>warten <strong>auf</strong></td><td>wait for</td></tr>
+            <tr><td>sich freuen <strong>auf</strong></td><td>look forward to</td></tr>
+            <tr><td>sich freuen <strong>über</strong></td><td>be happy about</td></tr>
+            <tr><td>denken <strong>an</strong></td><td>think about</td></tr>
+            <tr><td>sich erinnern <strong>an</strong></td><td>remember</td></tr>
+            <tr><td>glauben <strong>an</strong></td><td>believe in</td></tr>
+            <tr><td>sich interessieren <strong>für</strong></td><td>be interested in</td></tr>
+            <tr><td>sich kümmern <strong>um</strong></td><td>take care of</td></tr>
+            <tr><td>bitten <strong>um</strong></td><td>ask/request for</td></tr>
+            <tr><td>sich bewerben <strong>um</strong></td><td>apply for</td></tr>
+            <tr><td>sich gewöhnen <strong>an</strong></td><td>get used to</td></tr>
+            <tr><td>verzichten <strong>auf</strong></td><td>give up / forgo</td></tr>
+            <tr><td>achten <strong>auf</strong></td><td>pay attention to</td></tr>
+            <tr><td>sich verlassen <strong>auf</strong></td><td>rely on</td></tr>
+        </table>
+    </div>
+    <div class="section-box">
+        <h4>+ Dative</h4>
+        <table class="compact">
+            <tr><td>Angst haben <strong>vor</strong></td><td>be afraid of</td></tr>
+            <tr><td>träumen <strong>von</strong></td><td>dream of</td></tr>
+            <tr><td>abhängen <strong>von</strong></td><td>depend on</td></tr>
+            <tr><td>erzählen <strong>von</strong></td><td>tell about</td></tr>
+            <tr><td>sprechen <strong>mit</strong></td><td>speak with</td></tr>
+            <tr><td>anfangen <strong>mit</strong></td><td>start with</td></tr>
+            <tr><td>teilnehmen <strong>an</strong></td><td>participate in</td></tr>
+            <tr><td>leiden <strong>an/unter</strong></td><td>suffer from</td></tr>
+            <tr><td>gehören <strong>zu</strong></td><td>belong to</td></tr>
+            <tr><td>gratulieren <strong>zu</strong></td><td>congratulate on</td></tr>
+            <tr><td>sich beschäftigen <strong>mit</strong></td><td>occupy oneself with</td></tr>
+            <tr><td>sich erkundigen <strong>nach</strong></td><td>inquire about</td></tr>
+            <tr><td>warnen <strong>vor</strong></td><td>warn about</td></tr>
+            <tr><td>sich verabschieden <strong>von</strong></td><td>say goodbye to</td></tr>
+        </table>
+    </div>
+</div>
+
+<h4>Da- and Wo- Compounds (for things, not people)</h4>
+<div class="rule-box">
+    When the object of a verb+preposition is a <strong>THING</strong> (not a person), use <strong>da(r)+prep</strong> instead of repeating prep + es/das.<br>
+    For questions about things, use <strong>wo(r)+prep</strong>.<br><br>
+    <span class="example">Ich warte auf den Bus. → Ich warte <strong>darauf</strong>. (NOT: auf ihn/es)</span><br>
+    <span class="example"><strong>Worauf</strong> wartest du? → Auf den Bus.</span><br>
+    <span class="example">Ich freue mich <strong>darüber</strong>. | <strong>Wovon</strong> träumst du?</span><br><br>
+    <strong>Note:</strong> Add -r- when preposition starts with a vowel: da<strong>r</strong>auf, da<strong>r</strong>über, wo<strong>r</strong>an
+</div>
+
+<div class="mnemonic">🧠 <strong>Key Trap:</strong> "auf" with two-way preps here does NOT follow movement logic — it's <strong>always Accusative</strong> with these verbs!<br>
+<span class="example">Ich warte <strong>auf den</strong> Bus. | Ich freue mich <strong>auf die</strong> Ferien.</span></div>
+
+<h4>📝 Verb+Preposition in Complete Sentences (with translation):</h4>
+<table class="compact">
+    <tr><th>Combination</th><th>Full Example</th><th>Translation</th></tr>
+    <tr><td>warten auf + Acc</td><td class="example">Ich warte <strong>auf den</strong> Bus.</td><td>I'm waiting for the bus.</td></tr>
+    <tr><td>sich freuen auf + Acc</td><td class="example">Die Kinder freuen sich <strong>auf die</strong> Sommerferien.</td><td>The children look forward to the summer holidays.</td></tr>
+    <tr><td>sich freuen über + Acc</td><td class="example">Ich freue mich <strong>über das</strong> Geschenk.</td><td>I'm happy about the gift.</td></tr>
+    <tr><td>denken an + Acc</td><td class="example">Ich denke oft <strong>an meine</strong> Familie.</td><td>I often think about my family.</td></tr>
+    <tr><td>sich interessieren für + Acc</td><td class="example">Er interessiert sich <strong>für</strong> Kunst.</td><td>He is interested in art.</td></tr>
+    <tr><td>Angst haben vor + Dat</td><td class="example">Sie hat Angst <strong>vor der</strong> Prüfung.</td><td>She is afraid of the exam.</td></tr>
+    <tr><td>träumen von + Dat</td><td class="example">Er träumt <strong>von einem</strong> neuen Auto.</td><td>He dreams of a new car.</td></tr>
+    <tr><td>sprechen mit + Dat</td><td class="example">Ich muss <strong>mit dem</strong> Chef sprechen.</td><td>I have to speak with the boss.</td></tr>
+    <tr><td>teilnehmen an + Dat</td><td class="example">Wir nehmen <strong>an dem</strong> Kurs teil.</td><td>We participate in the course.</td></tr>
+    <tr><td>sich kümmern um + Acc</td><td class="example">Sie kümmert sich <strong>um ihre</strong> kranke Mutter.</td><td>She takes care of her sick mother.</td></tr>
+</table>
+
+<!-- ============ SECTION 19: PASSIVE ============ -->
+<h2>19. PASSIVE VOICE (Passiv)</h2>
+<div class="rule-box">
+    <strong>Formula:</strong> werden (conjugated) + Partizip II (end)<br>
+    <strong>With agent:</strong> von + Dative = "by" (who does the action)
+</div>
+
+<h4>📝 Passive in All Tenses:</h4>
+<table class="compact">
+    <tr><th>Tense</th><th>Active</th><th>Passive (color-coded)</th><th>Translation (Passive)</th></tr>
+    <tr>
+        <td><strong>Präsens</strong></td>
+        <td class="example">Man baut das Haus.</td>
+        <td class="example"><span class="c-nom">Das Haus</span> <span class="c-verb">wird</span> <span class="c-part">gebaut</span>.</td>
+        <td>The house is being built.</td>
+    </tr>
+    <tr>
+        <td><strong>Präteritum</strong></td>
+        <td class="example">Man baute das Haus.</td>
+        <td class="example"><span class="c-nom">Das Haus</span> <span class="c-verb">wurde</span> <span class="c-part">gebaut</span>.</td>
+        <td>The house was built.</td>
+    </tr>
+    <tr>
+        <td><strong>Perfekt</strong></td>
+        <td class="example">Man hat das Haus gebaut.</td>
+        <td class="example"><span class="c-nom">Das Haus</span> <span class="c-verb">ist</span> <span class="c-part">gebaut</span> worden.</td>
+        <td>The house has been built.</td>
+    </tr>
+    <tr>
+        <td><strong>Futur</strong></td>
+        <td class="example">Man wird das Haus bauen.</td>
+        <td class="example"><span class="c-nom">Das Haus</span> <span class="c-verb">wird</span> <span class="c-part">gebaut</span> <span class="c-inf">werden</span>.</td>
+        <td>The house will be built.</td>
+    </tr>
+    <tr>
+        <td><strong>With Modal</strong></td>
+        <td class="example">Man muss das Haus bauen.</td>
+        <td class="example"><span class="c-nom">Das Haus</span> <span class="c-modal">muss</span> <span class="c-part">gebaut</span> <span class="c-inf">werden</span>.</td>
+        <td>The house must be built.</td>
+    </tr>
+</table>
+
+<h4>📝 Active → Passive Conversion Example:</h4>
+<div class="rule-box">
+    <strong>Active:</strong> <span class="example">Der Lehrer (Nom) erklärt <strong>den Studenten</strong> (Dat) <strong>die Grammatik</strong> (Acc).</span><br>
+    <strong>Passive:</strong> <span class="example"><strong>Die Grammatik</strong> (Nom) wird <strong>den Studenten</strong> (Dat) <strong>von dem Lehrer</strong> (von+Dat) erklärt.</span><br><br>
+    Steps: Acc object → new Subject (Nom) | Subject → von + Dat | Verb → werden + Partizip II
+</div>
+
+<div class="mnemonic">🧠 <strong>Note:</strong> "worden" (not "geworden") is used in Perfekt Passiv: Das Haus ist gebaut <strong>worden</strong>.</div>
+
+<!-- ============ SECTION 20: ZU + INFINITIVE ============ -->
+<h2>20. ZU + INFINITIVE CONSTRUCTIONS</h2>
+
+<div class="rule-box">
+    <strong>When to use "zu + Infinitive":</strong><br>
+    • After most verbs: versuchen, anfangen, aufhören, vergessen, planen, hoffen, beginnen<br>
+    • After adjectives: Es ist schwer / wichtig / möglich / schön...<br>
+    • After nouns: Ich habe keine Lust / Zeit / die Möglichkeit...<br><br>
+    <strong>Structure:</strong> zu goes directly BEFORE the infinitive (at the end).<br>
+    <span class="example">Ich versuche, pünktlich zu <strong>kommen</strong>.</span><br>
+    <span class="example">Es ist wichtig, Deutsch zu <strong>lernen</strong>.</span><br><br>
+    <strong>Separable verbs:</strong> zu goes BETWEEN prefix and verb:<br>
+    <span class="example">Ich versuche, früh <strong>auf</strong>zu<strong>stehen</strong>.</span> | <span class="example">Er hat vergessen, mich <strong>an</strong>zu<strong>rufen</strong>.</span>
+</div>
+
+<div class="warning-box">
+    <strong>⚠️ NO "zu" with:</strong> Modal verbs (kann, muss, will...), werden (future), lassen, sehen, hören, gehen, fahren, bleiben<br>
+    <span class="wrong">Ich muss zu gehen.</span> → <span class="correct">Ich muss gehen.</span>
+</div>
+
+<!-- ============ SECTION 21: POSSESSIVE PRONOUNS ============ -->
+<h2>21. POSSESSIVE PRONOUNS (my, your, his...)</h2>
+<p>Possessives decline <strong>exactly like "ein"</strong> — same endings, every case.</p>
+
+<table class="compact">
+    <tr><th>Person</th><th>Possessive</th><th>English</th><th>Nom M/F/N</th><th>Acc M</th><th>Dat M/N</th><th>Dat F</th></tr>
+    <tr><td>ich</td><td><strong>mein</strong></td><td>my</td><td>mein / meine / mein</td><td>meinen</td><td>meinem</td><td>meiner</td></tr>
+    <tr><td>du</td><td><strong>dein</strong></td><td>your (inf)</td><td>dein / deine / dein</td><td>deinen</td><td>deinem</td><td>deiner</td></tr>
+    <tr><td>er/es</td><td><strong>sein</strong></td><td>his/its</td><td>sein / seine / sein</td><td>seinen</td><td>seinem</td><td>seiner</td></tr>
+    <tr><td>sie</td><td><strong>ihr</strong></td><td>her</td><td>ihr / ihre / ihr</td><td>ihren</td><td>ihrem</td><td>ihrer</td></tr>
+    <tr><td>wir</td><td><strong>unser</strong></td><td>our</td><td>unser / unsere / unser</td><td>unseren</td><td>unserem</td><td>unserer</td></tr>
+    <tr><td>ihr</td><td><strong>euer</strong></td><td>your (pl)</td><td>euer / eure / euer</td><td>euren</td><td>eurem</td><td>eurer</td></tr>
+    <tr><td>sie/Sie</td><td><strong>ihr/Ihr</strong></td><td>their/Your</td><td>ihr / ihre / ihr</td><td>ihren</td><td>ihrem</td><td>ihrer</td></tr>
+</table>
+<div class="mnemonic">🧠 Just remember: Possessives = <strong>ein with a prefix</strong>. Whatever ending "ein" gets, the possessive gets the same.<br>
+<span class="example">Das ist <strong>mein</strong> Buch (Nom N). | Ich sehe <strong>seinen</strong> Hund (Acc M). | mit <strong>meiner</strong> Mutter (Dat F).</span></div>
+
+<!-- ============ SECTION 22: IMPERATIVE ============ -->
+<h2>22. IMPERATIVE (Commands)</h2>
+
+<table>
+    <tr><th>Form</th><th>How to Build</th><th>machen</th><th>lesen</th><th>fahren</th><th>sein</th></tr>
+    <tr><td><strong>du</strong> (informal sg)</td><td>Stem (drop -st ending)</td><td>Mach!</td><td>Lies!</td><td>Fahr!</td><td>Sei!</td></tr>
+    <tr><td><strong>ihr</strong> (informal pl)</td><td>Same as ihr-form</td><td>Macht!</td><td>Lest!</td><td>Fahrt!</td><td>Seid!</td></tr>
+    <tr><td><strong>Sie</strong> (formal)</td><td>Infinitive + Sie</td><td>Machen Sie!</td><td>Lesen Sie!</td><td>Fahren Sie!</td><td>Seien Sie!</td></tr>
+</table>
+<div class="rule-box">
+    <strong>Key Rules:</strong><br>
+    • Irregular stem-vowel change (e→i/ie) applies to <em>du</em>: lesen → <strong>Lies!</strong> | geben → <strong>Gib!</strong> | nehmen → <strong>Nimm!</strong><br>
+    • But a→ä does NOT apply: fahren → <strong>Fahr!</strong> (not *Fähr!)<br>
+    • Separable prefix goes to END: <span class="example"><strong>Ruf</strong> mich <strong>an</strong>! | <strong>Machen</strong> Sie das Fenster <strong>auf</strong>!</span>
+</div>
+
+<h4>📝 Imperative in Real-Life Situations:</h4>
+<table class="compact">
+    <tr><th>Situation</th><th>du-form</th><th>ihr-form</th><th>Sie-form</th></tr>
+    <tr><td>Come here!</td><td class="example"><strong>Komm</strong> her!</td><td class="example"><strong>Kommt</strong> her!</td><td class="example"><strong>Kommen Sie</strong> her!</td></tr>
+    <tr><td>Wait a moment!</td><td class="example"><strong>Warte</strong> einen Moment!</td><td class="example"><strong>Wartet</strong> einen Moment!</td><td class="example"><strong>Warten Sie</strong> einen Moment!</td></tr>
+    <tr><td>Speak louder!</td><td class="example"><strong>Sprich</strong> lauter!</td><td class="example"><strong>Sprecht</strong> lauter!</td><td class="example"><strong>Sprechen Sie</strong> lauter!</td></tr>
+    <tr><td>Don't forget!</td><td class="example"><strong>Vergiss</strong> das nicht!</td><td class="example"><strong>Vergesst</strong> das nicht!</td><td class="example"><strong>Vergessen Sie</strong> das nicht!</td></tr>
+    <tr><td>Sit down!</td><td class="example"><strong>Setz</strong> dich!</td><td class="example"><strong>Setzt</strong> euch!</td><td class="example"><strong>Setzen Sie</strong> sich!</td></tr>
+    <tr><td>Be careful!</td><td class="example"><strong>Sei</strong> vorsichtig!</td><td class="example"><strong>Seid</strong> vorsichtig!</td><td class="example"><strong>Seien Sie</strong> vorsichtig!</td></tr>
+</table>
+
+<!-- ============ SECTION 23: NOUN GENDER ============ -->
+<h2>23. NOUN GENDER PREDICTION SYSTEM</h2>
+<p>You can predict ~80% of noun genders using these ending patterns:</p>
+
+<div class="two-col">
+    <div class="section-box">
+        <h4>🔵 MASCULINE (der) — Endings:</h4>
+        <ul>
+            <li><strong>-er</strong> (der Computer, der Lehrer)</li>
+            <li><strong>-ling</strong> (der Frühling, der Schmetterling)</li>
+            <li><strong>-ismus</strong> (der Tourismus)</li>
+            <li><strong>-or</strong> (der Motor, der Doktor)</li>
+            <li><strong>-ig / -ich</strong> (der König, der Teppich)</li>
+        </ul>
+        <p><strong>Categories:</strong> Days, months, seasons, weather (der Montag, der Januar, der Sommer, der Regen), car brands, alcoholic drinks (der Wein)</p>
+    </div>
+    <div class="section-box">
+        <h4>🔴 FEMININE (die) — Endings:</h4>
+        <ul>
+            <li><strong>-ung</strong> (die Wohnung, die Zeitung)</li>
+            <li><strong>-heit / -keit</strong> (die Freiheit, die Möglichkeit)</li>
+            <li><strong>-schaft</strong> (die Freundschaft)</li>
+            <li><strong>-tion / -sion</strong> (die Nation, die Diskussion)</li>
+            <li><strong>-ie / -ei</strong> (die Energie, die Bäckerei)</li>
+            <li><strong>-tät</strong> (die Universität)</li>
+            <li><strong>-enz / -anz</strong> (die Konferenz)</li>
+        </ul>
+    </div>
+</div>
+<div class="section-box" style="margin-top: 8px;">
+    <h4>🟢 NEUTER (das) — Endings:</h4>
+    <ul style="columns: 2;">
+        <li><strong>-chen / -lein</strong> (das Mädchen, das Fräulein) — ALL diminutives!</li>
+        <li><strong>-ment</strong> (das Dokument, das Instrument)</li>
+        <li><strong>-um</strong> (das Museum, das Zentrum)</li>
+        <li><strong>-nis</strong> (das Ergebnis, das Geheimnis)</li>
+        <li><strong>Ge- collective</strong> (das Gebäude, das Getränk)</li>
+        <li><strong>Verb as noun</strong> (das Essen, das Schwimmen)</li>
+    </ul>
+</div>
+<div class="mnemonic">🧠 <strong>Golden Rule:</strong> -ung, -heit, -keit, -schaft = ALWAYS feminine (die). No exceptions!</div>
+
+<!-- ============ SECTION 24: IRREGULAR VERBS ============ -->
+<h2>24. TOP 25 IRREGULAR VERBS (Must Memorize)</h2>
+
+<table class="compact">
+    <tr><th>Infinitive</th><th>Meaning</th><th>du/er (Present)</th><th>Präteritum</th><th>Partizip II</th><th>Aux</th></tr>
+    <tr><td>sein</td><td>to be</td><td>bist / ist</td><td>war</td><td>gewesen</td><td>sein</td></tr>
+    <tr><td>haben</td><td>to have</td><td>hast / hat</td><td>hatte</td><td>gehabt</td><td>haben</td></tr>
+    <tr><td>werden</td><td>to become</td><td>wirst / wird</td><td>wurde</td><td>geworden</td><td>sein</td></tr>
+    <tr><td>gehen</td><td>to go</td><td>gehst / geht</td><td>ging</td><td>gegangen</td><td>sein</td></tr>
+    <tr><td>kommen</td><td>to come</td><td>kommst / kommt</td><td>kam</td><td>gekommen</td><td>sein</td></tr>
+    <tr><td>fahren</td><td>to drive/go</td><td>fährst / fährt</td><td>fuhr</td><td>gefahren</td><td>sein</td></tr>
+    <tr><td>sehen</td><td>to see</td><td>siehst / sieht</td><td>sah</td><td>gesehen</td><td>haben</td></tr>
+    <tr><td>geben</td><td>to give</td><td>gibst / gibt</td><td>gab</td><td>gegeben</td><td>haben</td></tr>
+    <tr><td>nehmen</td><td>to take</td><td>nimmst / nimmt</td><td>nahm</td><td>genommen</td><td>haben</td></tr>
+    <tr><td>lesen</td><td>to read</td><td>liest / liest</td><td>las</td><td>gelesen</td><td>haben</td></tr>
+    <tr><td>sprechen</td><td>to speak</td><td>sprichst / spricht</td><td>sprach</td><td>gesprochen</td><td>haben</td></tr>
+    <tr><td>essen</td><td>to eat</td><td>isst / isst</td><td>aß</td><td>gegessen</td><td>haben</td></tr>
+    <tr><td>trinken</td><td>to drink</td><td>trinkst / trinkt</td><td>trank</td><td>getrunken</td><td>haben</td></tr>
+    <tr><td>schreiben</td><td>to write</td><td>schreibst / schreibt</td><td>schrieb</td><td>geschrieben</td><td>haben</td></tr>
+    <tr><td>schlafen</td><td>to sleep</td><td>schläfst / schläft</td><td>schlief</td><td>geschlafen</td><td>haben</td></tr>
+    <tr><td>laufen</td><td>to run</td><td>läufst / läuft</td><td>lief</td><td>gelaufen</td><td>sein</td></tr>
+    <tr><td>finden</td><td>to find</td><td>findest / findet</td><td>fand</td><td>gefunden</td><td>haben</td></tr>
+    <tr><td>wissen</td><td>to know (fact)</td><td>weißt / weiß</td><td>wusste</td><td>gewusst</td><td>haben</td></tr>
+    <tr><td>kennen</td><td>to know (person)</td><td>kennst / kennt</td><td>kannte</td><td>gekannt</td><td>haben</td></tr>
+    <tr><td>denken</td><td>to think</td><td>denkst / denkt</td><td>dachte</td><td>gedacht</td><td>haben</td></tr>
+    <tr><td>bringen</td><td>to bring</td><td>bringst / bringt</td><td>brachte</td><td>gebracht</td><td>haben</td></tr>
+    <tr><td>stehen</td><td>to stand</td><td>stehst / steht</td><td>stand</td><td>gestanden</td><td>haben</td></tr>
+    <tr><td>bleiben</td><td>to stay</td><td>bleibst / bleibt</td><td>blieb</td><td>geblieben</td><td>sein</td></tr>
+    <tr><td>helfen</td><td>to help</td><td>hilfst / hilft</td><td>half</td><td>geholfen</td><td>haben</td></tr>
+    <tr><td>tragen</td><td>to carry/wear</td><td>trägst / trägt</td><td>trug</td><td>getragen</td><td>haben</td></tr>
+</table>
+
+<!-- ============ SECTION 25: PLURAL ============ -->
+<h2>25. NOUN PLURAL FORMATION PATTERNS</h2>
+
+<table class="compact">
+    <tr><th>Pattern</th><th>Typical Gender</th><th>Singular → Plural</th></tr>
+    <tr><td><strong>-e</strong> (sometimes + Umlaut)</td><td>Masculine / some Fem</td><td>der Tisch → die Tisch<strong>e</strong> | der Stuhl → die Stühl<strong>e</strong></td></tr>
+    <tr><td><strong>-er</strong> (often + Umlaut)</td><td>Neuter (mostly)</td><td>das Kind → die Kind<strong>er</strong> | das Buch → die Büch<strong>er</strong></td></tr>
+    <tr><td><strong>-n / -en</strong></td><td>Feminine (most!)</td><td>die Frau → die Frau<strong>en</strong> | die Blume → die Blume<strong>n</strong></td></tr>
+    <tr><td><strong>-s</strong></td><td>Foreign words</td><td>das Auto → die Auto<strong>s</strong> | das Hobby → die Hobby<strong>s</strong></td></tr>
+    <tr><td><strong>- (no change)</strong> (sometimes + Umlaut)</td><td>Masc -er/-el/-en, Neut -chen/-lein</td><td>der Lehrer → die Lehrer | das Mädchen → die Mädchen | der Vater → die Väter</td></tr>
+</table>
+<div class="mnemonic">🧠 <strong>Safe bet:</strong> ~90% of feminine nouns take <strong>-(e)n</strong> in plural. Neuter often takes -er. When in doubt, learn the plural WITH the noun!</div>
+
+<!-- ============ SECTION 26: HIGH-FREQUENCY PATTERNS ============ -->
+<h2>26. HIGH-FREQUENCY SENTENCE PATTERNS</h2>
+
+<table class="compact">
+    <tr><th>Pattern</th><th>Structure</th><th>Example</th></tr>
+    <tr><td>Expressing liking</td><td>Verb + <strong>gern(e)</strong></td><td>Ich lese <strong>gern</strong>. / Ich esse <strong>gern</strong> Pizza.</td></tr>
+    <tr><td>Preference</td><td>Verb + <strong>lieber</strong></td><td>Ich trinke <strong>lieber</strong> Tee.</td></tr>
+    <tr><td>Favorite</td><td>Verb + <strong>am liebsten</strong></td><td>Ich reise <strong>am liebsten</strong> im Sommer.</td></tr>
+    <tr><td>Opinion</td><td>Ich finde + Acc + Adj</td><td>Ich finde den Film <strong>interessant</strong>.</td></tr>
+    <tr><td>Reason</td><td>weil + Verb-FINAL</td><td>..., weil ich müde <strong>bin</strong>.</td></tr>
+    <tr><td>Condition</td><td>Wenn + Verb-FINAL, V2...</td><td>Wenn es regnet, bleibe ich zu Hause.</td></tr>
+    <tr><td>Comparison</td><td>Adj + <strong>-er</strong> + als</td><td>Berlin ist <strong>größer als</strong> München.</td></tr>
+    <tr><td>Superlative</td><td>am + Adj + <strong>-sten</strong></td><td>Berlin ist <strong>am größten</strong>.</td></tr>
+    <tr><td>There is/are</td><td><strong>Es gibt</strong> + Accusative</td><td>Es gibt <strong>einen</strong> Park hier.</td></tr>
+    <tr><td>Must not</td><td>darf + <strong>nicht</strong></td><td>Du <strong>darfst</strong> hier <strong>nicht</strong> rauchen.</td></tr>
+    <tr><td>Don't have to</td><td>muss + <strong>nicht</strong></td><td>Du <strong>musst</strong> das <strong>nicht</strong> machen.</td></tr>
+</table>
+
+<!-- ============ SECTION 27: COMMON ERRORS ============ -->
+<h2>27. ⚠️ HIGH-DANGER ERROR ELIMINATION ZONE</h2>
+
+<table>
+    <tr><th>❌ DEADLY MISTAKE</th><th>✅ CORRECT GERMAN</th><th>Why</th></tr>
+    <tr class="danger">
+        <td><span class="wrong">Ich bin kalt.</span></td>
+        <td><span class="correct">Mir ist kalt.</span></td>
+        <td>Dative experience (to me it is cold)</td>
+    </tr>
+    <tr class="danger">
+        <td><span class="wrong">Ich besuche mein Freund.</span></td>
+        <td><span class="correct">Ich besuche meinen Freund.</span></td>
+        <td>besuchen → Accusative object</td>
+    </tr>
+    <tr class="danger">
+        <td><span class="wrong">Für du. / Mit ich.</span></td>
+        <td><span class="correct">Für dich. / Mit mir.</span></td>
+        <td>Preposition forces case on pronoun</td>
+    </tr>
+    <tr class="danger">
+        <td><span class="wrong">Ich mag gehen.</span></td>
+        <td><span class="correct">Ich gehe gern.</span></td>
+        <td>Use gern for liking actions</td>
+    </tr>
+    <tr class="danger">
+        <td><span class="wrong">Ich bin 25 Jahre.</span></td>
+        <td><span class="correct">Ich bin 25 Jahre alt.</span></td>
+        <td>Must include "alt"</td>
+    </tr>
+    <tr class="danger">
+        <td><span class="wrong">Ich habe gegeht.</span></td>
+        <td><span class="correct">Ich bin gegangen.</span></td>
+        <td>Movement → sein + irregular Partizip</td>
+    </tr>
+    <tr class="danger">
+        <td><span class="wrong">Weil ich bin müde.</span></td>
+        <td><span class="correct">Weil ich müde bin.</span></td>
+        <td>weil → verb to END</td>
+    </tr>
+    <tr class="danger">
+        <td><span class="wrong">Ich muss nicht rauchen.</span></td>
+        <td><span class="correct">Ich darf nicht rauchen.</span></td>
+        <td>muss nicht = don't have to; darf nicht = must not</td>
+    </tr>
+    <tr class="danger">
+        <td><span class="wrong">Er geht zu Hause.</span></td>
+        <td><span class="correct">Er geht nach Hause.</span> (direction)<br><span class="correct">Er ist zu Hause.</span> (location)</td>
+        <td>nach Hause = going home; zu Hause = at home</td>
+    </tr>
+    <tr class="danger">
+        <td><span class="wrong">Ich frage den Student.</span></td>
+        <td><span class="correct">Ich frage den Studenten.</span></td>
+        <td>N-Deklination: add -en in Acc/Dat/Gen</td>
+    </tr>
+    <tr class="danger">
+        <td><span class="wrong">Trotzdem es regnet, gehe ich.</span></td>
+        <td><span class="correct">Obwohl es regnet, gehe ich.</span> OR<br><span class="correct">Es regnet. Trotzdem gehe ich.</span></td>
+        <td>trotzdem ≠ subordinating! Use obwohl for verb-final</td>
+    </tr>
+    <tr class="danger">
+        <td><span class="wrong">Er ist mehr groß als ich.</span></td>
+        <td><span class="correct">Er ist größer als ich.</span></td>
+        <td>German uses -er suffix, NOT "mehr" for short adjectives</td>
+    </tr>
+</table>
+
+<!-- ============ SECTION 28: NUMBERS & TIME ============ -->
+<h2>28. QUICK REFERENCE: NUMBERS, TIME & QUESTIONS</h2>
+
+<div class="two-col">
+    <div class="section-box">
+        <h4>Question Words (W-Fragen)</h4>
+        <table class="compact">
+            <tr><td>Wer?</td><td>Who? (Nom)</td></tr>
+            <tr><td>Wen?</td><td>Whom? (Acc)</td></tr>
+            <tr><td>Wem?</td><td>To whom? (Dat)</td></tr>
+            <tr><td>Wessen?</td><td>Whose? (Gen)</td></tr>
+            <tr><td>Was?</td><td>What?</td></tr>
+            <tr><td>Wo?</td><td>Where? (location)</td></tr>
+            <tr><td>Wohin?</td><td>Where to? (direction)</td></tr>
+            <tr><td>Woher?</td><td>Where from?</td></tr>
+            <tr><td>Wann?</td><td>When?</td></tr>
+            <tr><td>Warum?</td><td>Why?</td></tr>
+            <tr><td>Wie?</td><td>How?</td></tr>
+            <tr><td>Wie viel(e)?</td><td>How much/many?</td></tr>
+        </table>
+    </div>
+    <div class="section-box">
+        <h4>Time Expressions</h4>
+        <table class="compact">
+            <tr><td>heute</td><td>today</td></tr>
+            <tr><td>gestern</td><td>yesterday</td></tr>
+            <tr><td>morgen</td><td>tomorrow</td></tr>
+            <tr><td>jetzt / gerade</td><td>now</td></tr>
+            <tr><td>immer / nie</td><td>always / never</td></tr>
+            <tr><td>oft / manchmal</td><td>often / sometimes</td></tr>
+            <tr><td>morgens / abends</td><td>in the mornings/evenings</td></tr>
+            <tr><td>um 8 Uhr</td><td>at 8 o'clock</td></tr>
+            <tr><td>am Montag</td><td>on Monday (Dative!)</td></tr>
+            <tr><td>im Januar</td><td>in January (Dative!)</td></tr>
+            <tr><td>vor einer Woche</td><td>a week ago</td></tr>
+            <tr><td>in zwei Tagen</td><td>in two days</td></tr>
+        </table>
+    </div>
+</div>
+
+<!-- ============ SECTION 29: FLUENCY PHRASES ============ -->
+<h2>29. FLUENCY ACCELERATOR: 30 INSTANT-USE SENTENCE FRAMES</h2>
+
+<table class="compact">
+    <tr><th>#</th><th>Frame</th><th>Example</th></tr>
+    <tr><td>1</td><td>Ich möchte ... (+ Acc / Inf)</td><td>Ich möchte einen Kaffee. / Ich möchte bestellen.</td></tr>
+    <tr><td>2</td><td>Können Sie mir ... helfen?</td><td>Können Sie mir bitte helfen?</td></tr>
+    <tr><td>3</td><td>Ich hätte gern ...</td><td>Ich hätte gern ein Glas Wasser.</td></tr>
+    <tr><td>4</td><td>Wo ist / sind ...?</td><td>Wo ist der Bahnhof?</td></tr>
+    <tr><td>5</td><td>Wie komme ich zu/zum/zur ...?</td><td>Wie komme ich zum Flughafen?</td></tr>
+    <tr><td>6</td><td>Es tut mir leid.</td><td>(I'm sorry.)</td></tr>
+    <tr><td>7</td><td>Das macht nichts.</td><td>(It doesn't matter / No problem.)</td></tr>
+    <tr><td>8</td><td>Ich bin damit einverstanden.</td><td>(I agree with that.)</td></tr>
+    <tr><td>9</td><td>Meiner Meinung nach ...</td><td>Meiner Meinung nach ist das richtig.</td></tr>
+    <tr><td>10</td><td>Es kommt darauf an.</td><td>(It depends.)</td></tr>
+    <tr><td>11</td><td>Ich habe vor, ... zu + Inf</td><td>Ich habe vor, Deutsch zu lernen.</td></tr>
+    <tr><td>12</td><td>Es lohnt sich, ... zu + Inf</td><td>Es lohnt sich, das Museum zu besuchen.</td></tr>
+    <tr><td>13</td><td>Je ... desto ...</td><td>Je mehr ich übe, desto besser werde ich.</td></tr>
+    <tr><td>14</td><td>Sowohl ... als auch ...</td><td>Sowohl er als auch sie sprechen Deutsch.</td></tr>
+    <tr><td>15</td><td>Entweder ... oder ...</td><td>Entweder du kommst, oder ich gehe allein.</td></tr>
+    <tr><td>16</td><td>Weder ... noch ...</td><td>Weder er noch sie war da.</td></tr>
+    <tr><td>17</td><td>Ich freue mich auf + Acc</td><td>Ich freue mich auf das Wochenende.</td></tr>
+    <tr><td>18</td><td>Ich bin dafür / dagegen.</td><td>(I'm for it / against it.)</td></tr>
+    <tr><td>19</td><td>Was bedeutet ...?</td><td>Was bedeutet dieses Wort?</td></tr>
+    <tr><td>20</td><td>Könnten Sie das wiederholen?</td><td>(Could you repeat that?)</td></tr>
+    <tr><td>21</td><td>Ich bin der Meinung, dass ...</td><td>Ich bin der Meinung, dass er recht hat.</td></tr>
+    <tr><td>22</td><td>Es geht mir gut / schlecht.</td><td>(I'm doing well / badly.)</td></tr>
+    <tr><td>23</td><td>Ich beschäftige mich mit + Dat</td><td>Ich beschäftige mich mit Programmierung.</td></tr>
+    <tr><td>24</td><td>Es fällt mir schwer, ... zu + Inf</td><td>Es fällt mir schwer, früh aufzustehen.</td></tr>
+    <tr><td>25</td><td>Ich bin es gewohnt, ... zu + Inf</td><td>Ich bin es gewohnt, früh aufzustehen.</td></tr>
+    <tr><td>26</td><td>Anstatt ... zu + Inf</td><td>Anstatt zu lernen, spielt er.</td></tr>
+    <tr><td>27</td><td>Obwohl + Verb-FINAL</td><td>Obwohl es regnet, gehe ich spazieren.</td></tr>
+    <tr><td>28</td><td>Nicht nur ... sondern auch ...</td><td>Er spricht nicht nur Deutsch, sondern auch Französisch.</td></tr>
+    <tr><td>29</td><td>Ich bin mir sicher, dass ...</td><td>Ich bin mir sicher, dass er kommt.</td></tr>
+    <tr><td>30</td><td>Es hängt davon ab, ob ...</td><td>Es hängt davon ab, ob ich Zeit habe.</td></tr>
+</table>
+
+<!-- ============ SECTION 30: PRACTICE PROMPTS ============ -->
+<h2 class="page-break">30. 🏋️ ACTIVE RECALL PRACTICE ZONE</h2>
+<p><strong>Instructions:</strong> Cover the answers. Fill in each blank, then check. Do this daily for 21 days.</p>
+
+<div class="practice-box">
+    <h4>A) Cases & Articles — Fill the correct article/ending:</h4>
+    <ol>
+        <li>Ich gebe <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Frau (Dat, die) ein Geschenk. <em style="color:#999;">[der]</em></li>
+        <li>Er kauft <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Buch (Acc, das) für seinen Sohn. <em style="color:#999;">[das]</em></li>
+        <li>Wir fahren mit <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Bus (Dat, der). <em style="color:#999;">[dem]</em></li>
+        <li>Das ist das Auto <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Lehrers (Gen, der). <em style="color:#999;">[des]</em></li>
+        <li>Ich helfe <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Studenten (Dat, N-Dekl). <em style="color:#999;">[dem]</em></li>
+    </ol>
+</div>
+
+<div class="practice-box">
+    <h4>B) Adjective Endings — Fill the correct ending:</h4>
+    <ol>
+        <li>Das ist ein schön<span class="blank">&nbsp;&nbsp;&nbsp;</span> Haus. (Mixed, Nom N) <em style="color:#999;">[-es]</em></li>
+        <li>Ich trinke den kalt<span class="blank">&nbsp;&nbsp;&nbsp;</span> Kaffee. (Weak, Acc M) <em style="color:#999;">[-en]</em></li>
+        <li>Frisch<span class="blank">&nbsp;&nbsp;&nbsp;</span> Milch schmeckt gut. (Strong, Nom F) <em style="color:#999;">[-e]</em></li>
+        <li>Mit einem neu<span class="blank">&nbsp;&nbsp;&nbsp;</span> Computer (Mixed, Dat M) <em style="color:#999;">[-en]</em></li>
+        <li>Die klein<span class="blank">&nbsp;&nbsp;&nbsp;</span> Kinder spielen draußen. (Weak, Nom Pl) <em style="color:#999;">[-en]</em></li>
+    </ol>
+</div>
+
+<div class="practice-box">
+    <h4>C) Word Order — Rewrite correctly:</h4>
+    <ol>
+        <li>Rewrite with "weil": Ich bin müde. (Grund: ich habe schlecht geschlafen)<br>
+            → Ich bin müde, weil ich schlecht geschlafen <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>. <em style="color:#999;">[habe]</em></li>
+        <li>Add "deshalb": Er ist krank. Er bleibt zu Hause.<br>
+            → Er ist krank. Deshalb <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> er zu Hause. <em style="color:#999;">[bleibt]</em></li>
+        <li>Subordinate with "obwohl": Es regnet. Ich gehe spazieren.<br>
+            → Obwohl es <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, gehe ich spazieren. <em style="color:#999;">[regnet]</em></li>
+    </ol>
+</div>
+
+<div class="practice-box">
+    <h4>D) Verb Forms — Fill Perfekt or Plusquamperfekt:</h4>
+    <ol>
+        <li>Ich <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> gestern nach Berlin <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>. (fahren, Perfekt) <em style="color:#999;">[bin ... gefahren]</em></li>
+        <li>Nachdem er <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, ging er ins Bett. (essen, Plusquam.) <em style="color:#999;">[gegessen hatte]</em></li>
+        <li>Sie <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> das Buch schon <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>. (lesen, Perfekt) <em style="color:#999;">[hat ... gelesen]</em></li>
+    </ol>
+</div>
+
+<div class="practice-box">
+    <h4>E) Verb + Preposition — Fill preposition + correct article:</h4>
+    <ol>
+        <li>Ich warte <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Bus. (warten + ?) <em style="color:#999;">[auf den]</em></li>
+        <li>Er träumt <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Urlaub. (träumen + ?, der Urlaub) <em style="color:#999;">[von dem / vom]</em></li>
+        <li>Ich interessiere mich <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Musik. (sich interessieren + ?) <em style="color:#999;">[für]</em></li>
+    </ol>
+</div>
+
+<div class="practice-box">
+    <h4>F) N-Deklination — Fill the correct form:</h4>
+    <ol>
+        <li>Ich sehe den <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (Journalist) jeden Tag. <em style="color:#999;">[Journalisten]</em></li>
+        <li>Er gibt dem <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (Patient) eine Tablette. <em style="color:#999;">[Patienten]</em></li>
+        <li>Das Büro des <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (Präsident) ist groß. <em style="color:#999;">[Präsidenten]</em></li>
+    </ol>
+</div>
+
+<div class="practice-box">
+    <h4>G) Comparison — Fill comparative or superlative:</h4>
+    <ol>
+        <li>Dieses Buch ist <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (gut) als das andere. <em style="color:#999;">[besser]</em></li>
+        <li>Sie spricht am <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (viel) in der Klasse. <em style="color:#999;">[meisten]</em></li>
+        <li>Im Winter ist es <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (kalt) als im Herbst. <em style="color:#999;">[kälter]</em></li>
+        <li>Er schwimmt am <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (gern). <em style="color:#999;">[liebsten]</em></li>
+    </ol>
+</div>
+
+<div class="practice-box">
+    <h4>H) trotzdem vs. obwohl — Choose & build correctly:</h4>
+    <ol>
+        <li>"Although it's expensive, I buy it." (use obwohl):<br>
+            → <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <em style="color:#999;">[Obwohl es teuer ist, kaufe ich es.]</em></li>
+        <li>"It's expensive. Nevertheless I buy it." (use trotzdem):<br>
+            → Es ist teuer. <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <em style="color:#999;">[Trotzdem kaufe ich es.]</em></li>
+    </ol>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<div class="footer">
+    <strong>THE ULTIMATE GERMAN FLUENCY BUILDER SYSTEM v3.5</strong> • Complete A1→B2+ Grammar Engine • 30 Sections • 100+ Worked Examples • 🔊 Audio Pronunciation<br>
+    Features: N-Deklination • Plusquamperfekt • Full Adjective System • Irregular Comparisons • Case Flowchart • Active Recall • Rich Examples in Every Section<br>
+    Designed for Permanent Retention and Rapid Real-World Execution • Print as PDF (Ctrl+P → Save as PDF) • Audio buttons hidden when printing<br>
+    🎯 Master these 30 sections and you control the ENTIRE structure of the German language.<br>
+    📌 Tip: Print this → Laminate → Review daily for 21 days → German grammar becomes automatic.
+</div>
+
+<!-- ===== AUTO-INSERT AUDIO BUTTONS TO ALL EXAMPLES ===== -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    // Helper: create a speak button for given text
+    function createSpeakBtn(text) {
+        const btn = document.createElement('span');
+        btn.className = 'speak-btn';
+        btn.dataset.text = text;
+        btn.textContent = '🔊';
+        btn.onclick = function() { speak(this.dataset.text, this); };
+        return btn;
+    }
+
+    // Helper: detect if text is likely German
+    function isGerman(text) {
+        if (!text || text.length < 2 || text.length > 250) return false;
+        // Skip if clearly English/label
+        if (/^(to |the |I |he |she |we |they |it |a |an |my |your |his |her |our |who |what |where |when |how |why |English|Translation|Example|Logic|Rule|Pattern|Type|Meaning|Scenario|Subject|Direct|Indirect|Possession|After|Before|Movement|Location|No |Use |With )/i.test(text)) return false;
+        if (/^[\d\s\-\+\*\/\=\#\.\,\(\)]+$/.test(text)) return false;
+        if (/^\(/.test(text)) return false;
+        if (/^(can|must|may|should|want|would|could|good|bad|much|more|big|small|old|new|high|near|short|long|strong)/i.test(text)) return false;
+        // Positive: contains typical German words or characters
+        const germanMarkers = /\b(ich|du|er|sie|es|wir|ihr|ist|sind|hat|haben|ein|eine|einen|einem|einer|eines|der|die|das|dem|den|des|nicht|kein|keine|keinen|keinem|mit|für|auf|aus|bei|nach|von|zu|und|oder|aber|weil|dass|wenn|ob|obwohl|trotzdem|deshalb|mein|dein|sein|ihr|unser|euer|sich|mich|dich|uns|euch|kann|muss|darf|soll|will|möchte|wird|wurde|würde|hätte|wäre|könnte|müsste|sollte|gern|gerne|heute|morgen|gestern|hier|dort|schon|noch|auch|sehr|gut|schlecht|groß|klein|alt|neu|immer|nie|oft|manchmal|schnell|langsam|Ich|Du|Er|Sie|Wir|Ihr|Das|Der|Die|Den|Dem|Des|Ein|Eine|Einen|Einem|Einer|Eines|Kein|Keine|Mein|Dein|Sein|Unser|Euer|Nicht|Wenn|Weil|Dass|Obwohl|Trotzdem|Deshalb|Können|Müssen|Dürfen|Sollen|Wollen|Möchten|Werden|Würden|Könnten|Hätten|Wären)\b/;
+        const germanChars = /[äöüßÄÖÜ]/;
+        return germanMarkers.test(text) || germanChars.test(text);
+    }
+
+    // Helper: detect single German word worth pronouncing
+    function isSingleGermanWord(text) {
+        if (!text || text.length < 3 || text.length > 30) return false;
+        if (text.split(' ').length > 1) return false;
+        // Common German words that are useful to hear pronounced
+        const worthSpeaking = /^(heute|gestern|morgen|jetzt|gerade|immer|nie|oft|manchmal|morgens|abends|mittags|nachts|hier|dort|schon|noch|auch|sehr|viel|wenig|schnell|langsam|früh|spät|zusammen|allein|leider|vielleicht|natürlich|wahrscheinlich|eigentlich|trotzdem|deshalb|außerdem|deswegen|danach|davor|dabei|dafür|dagegen|darauf|darüber|davon|damit|daran|darin|daraus|wegen|während|trotz|statt|gegenüber|zwischen|neben|hinter|gemacht|gekauft|gearbeitet|gegessen|geschrieben|gefahren|gegangen|gekommen|gesehen|gelesen|gesprochen|getrunken|geschlafen|gelaufen|gefunden|geworden|geblieben|geholfen|getragen|genommen|gegeben|verstanden|besucht|erzählt|empfohlen|angerufen|eingekauft|aufgestanden|aufgemacht|ausgemacht|mitgebracht|zurückgekommen)$/i;
+        const germanWord = /[äöüßÄÖÜ]/ ;
+        return worthSpeaking.test(text) || germanWord.test(text);
+    }
+
+    // Helper: clean text for TTS (remove 🔊, English in parentheses, annotations, grammar labels)
+    function cleanForTTS(text) {
+        text = text.replace(/🔊/g, '');
+        text = text.replace(/\(.*?\)/g, '');  // Remove English in parentheses
+        text = text.replace(/\[.*?\]/g, '');  // Remove [answers]
+        text = text.replace(/\b(Nom|Acc|Dat|Gen|NOM|ACC|DAT|GEN|Pl)\b(?!\w)/g, ''); // Remove case labels
+        text = text.replace(/[→←✅❌⚡■●▶⏹🧠📝🔵🔴🟢🟣⚠️]+/g, ''); // Remove emojis/symbols
+        text = text.replace(/\b(subject|direct object|indirect|receiver|possession|target|doer|owner)\b/gi, '');
+        text = text.replace(/\|\s*/g, '. ');  // Replace | separator with pause
+        text = text.replace(/\s*\/\s*/g, ', '); // Replace / with comma for TTS
+        text = text.replace(/\s{2,}/g, ' ');
+        return text.trim();
+    }
+
+    // ====== PASS 1: Elements with class "example" ======
+    document.querySelectorAll('.example').forEach(el => {
+        if (el.querySelector('.speak-btn')) return;
+        let text = cleanForTTS(el.textContent);
+        if (text.length > 2 && text.length < 250 && isGerman(text)) {
+            el.appendChild(createSpeakBtn(text));
+        }
+    });
+
+    // ====== PASS 2: .correct class (error zone corrections) ======
+    document.querySelectorAll('.correct').forEach(el => {
+        if (el.nextElementSibling && el.nextElementSibling.classList.contains('speak-btn')) return;
+        let text = cleanForTTS(el.textContent);
+        if (text.length > 3 && text.length < 150 && isGerman(text)) {
+            el.parentNode.insertBefore(createSpeakBtn(text), el.nextSibling);
+        }
+    });
+
+    // ====== PASS 3: Table cells with German multi-word phrases ======
+    document.querySelectorAll('td').forEach(td => {
+        if (td.querySelector('.speak-btn')) return;
+        if (td.classList.contains('example')) return;
+
+        let text = cleanForTTS(td.textContent);
+        if (text.length < 4 || text.length > 200) return;
+        if (/^-/.test(text)) return;
+        if (/^(Nom|Acc|Dat|Gen|M\/F|F\/N|Pl|Subject|Ending|Pattern|Type|Rule|Use|Modal|Meaning|English|How|Form|Person|Possessive|Case|Tense|Active|Passive|Structure|Frame|Situation|Context|Category|Verb|Prep|When|#|\d)/.test(text)) return;
+
+        if (isGerman(text) && text.split(' ').length >= 2) {
+            td.appendChild(createSpeakBtn(text));
+        }
+    });
+
+    // ====== PASS 4: Single important German words (verbs, time expressions, Partizip II) ======
+    document.querySelectorAll('td').forEach(td => {
+        if (td.querySelector('.speak-btn')) return;
+        let text = td.textContent.trim().replace(/🔊/g, '').trim();
+        if (isSingleGermanWord(text)) {
+            td.appendChild(createSpeakBtn(text));
+        }
+    });
+
+    // ====== PASS 5: Verb+Preposition combinations (like "warten auf", "träumen von") ======
+    document.querySelectorAll('td').forEach(td => {
+        if (td.querySelector('.speak-btn')) return;
+        let text = td.textContent.trim().replace(/🔊/g, '').trim();
+        // Match patterns like "warten auf", "sich freuen über", "Angst haben vor"
+        if (/^(sich\s+)?\w+\s+(auf|über|an|für|um|von|mit|vor|nach|zu|unter|bei)\b/.test(text) && text.length < 40) {
+            td.appendChild(createSpeakBtn(text));
+        }
+    });
+
+    // ====== PASS 6: Section 21 Possessive forms (like "mein / meine / mein") ======
+    document.querySelectorAll('td').forEach(td => {
+        if (td.querySelector('.speak-btn')) return;
+        let text = td.textContent.trim().replace(/🔊/g, '').trim();
+        // Match possessive forms with slashes
+        if (/^(mein|dein|sein|ihr|unser|euer|Ihr)\w*\s*\//.test(text) && text.length < 50) {
+            let ttsText = text.replace(/\s*\/\s*/g, ', ');
+            td.appendChild(createSpeakBtn(ttsText));
+        }
+    });
+
+    // ====== PASS 7: Section 24 - Irregular verb forms (Partizip II column, Präteritum) ======
+    document.querySelectorAll('td').forEach(td => {
+        if (td.querySelector('.speak-btn')) return;
+        let text = td.textContent.trim().replace(/🔊/g, '').trim();
+        // Match Partizip II forms (ge...en, ge...t) or Präteritum forms
+        if (/^ge\w+(en|t)$/.test(text) || /^(war|hatte|wurde|ging|kam|fuhr|sah|gab|nahm|las|sprach|aß|trank|schrieb|schlief|lief|fand|wusste|kannte|dachte|brachte|stand|blieb|half|trug|konnte|musste|wollte|durfte|sollte)$/.test(text)) {
+            td.appendChild(createSpeakBtn(text));
+        }
+        // Match "du/er" present forms like "fährst / fährt", "siehst / sieht"
+        if (/^\w+st\s*\/\s*\w+t$/.test(text) || /^\w+st\s*\/\s*\w+$/.test(text)) {
+            let ttsText = text.replace(/\s*\/\s*/g, ', ');
+            td.appendChild(createSpeakBtn(ttsText));
+        }
+    });
+
+    // ====== PASS 8: Section 28 - Time expressions & question words ======
+    document.querySelectorAll('td').forEach(td => {
+        if (td.querySelector('.speak-btn')) return;
+        let text = td.textContent.trim().replace(/🔊/g, '').trim();
+        // Time expressions and question words
+        const timeAndQuestion = /^(heute|gestern|morgen|jetzt|gerade|immer|nie|oft|manchmal|morgens|abends|um \d+ Uhr|am Montag|im Januar|vor einer Woche|in zwei Tagen|Wer\?|Wen\?|Wem\?|Wessen\?|Was\?|Wo\?|Wohin\?|Woher\?|Wann\?|Warum\?|Wie\?|Wie viel)$/;
+        if (timeAndQuestion.test(text)) {
+            td.appendChild(createSpeakBtn(text.replace('?', '')));
+        }
+    });
+
+    // ====== PASS 9: Section 29 Fluency phrases - target the example column ======
+    // (Already covered by Pass 3, but ensure sentence frames get buttons too)
+    document.querySelectorAll('td').forEach(td => {
+        if (td.querySelector('.speak-btn')) return;
+        let text = td.textContent.trim().replace(/🔊/g, '').trim();
+        // Match common sentence frames like "Ich möchte ...", "Können Sie mir ..."
+        if (/^(Ich |Können |Könnten |Wo |Wie |Was |Es |Meiner |Sowohl |Entweder |Weder |Nicht nur |Anstatt |Obwohl )/.test(text) && text.length > 8 && text.length < 100) {
+            td.appendChild(createSpeakBtn(text.replace(/\.\.\./g, '').trim()));
+        }
+    });
+
+    // ====== PASS 10: List items with German phrases ======
+    document.querySelectorAll('li').forEach(li => {
+        if (li.querySelector('.speak-btn')) return;
+        if (li.closest('.practice-box')) return;
+        let text = cleanForTTS(li.textContent);
+        if (text.length > 8 && text.length < 120 && isGerman(text) && text.split(' ').length >= 2) {
+            li.appendChild(createSpeakBtn(text));
+        }
+    });
+
+    // ====== PASS 11: Mnemonic/Rule/Warning boxes - extract ALL German sentences ======
+    document.querySelectorAll('.mnemonic, .rule-box, .warning-box').forEach(box => {
+        if (box.querySelectorAll('.speak-btn').length >= 3) return; // already has enough
+
+        // Find German sentences that start with capital letter and end with period/exclamation
+        const fullText = box.textContent;
+        const sentences = fullText.match(/[A-ZÄÖÜ][a-zäöüß\s,]+\s+(ist|bin|bist|sind|hat|habe|hast|haben|war|hatte|wird|wurde|kann|muss|darf|soll|will|möchte|gehe|geht|kommt|gibt|fährt|lerne|spreche|warte|freue|arbeite)[^.!?]*[.!?]/g);
+
+        if (sentences) {
+            let count = 0;
+            sentences.forEach(sentence => {
+                if (count >= 3) return; // max 3 per box
+                let cleaned = cleanForTTS(sentence);
+                if (cleaned.length > 10 && cleaned.length < 120 && isGerman(cleaned)) {
+                    const btn = createSpeakBtn(cleaned);
+                    box.appendChild(btn);
+                    count++;
+                }
+            });
+        }
+    });
+
+    // ====== PASS 12: Ensure Section 26 pattern examples get buttons ======
+    document.querySelectorAll('td').forEach(td => {
+        if (td.querySelector('.speak-btn')) return;
+        let text = td.textContent.trim().replace(/🔊/g, '').trim();
+        // Fluency patterns like "Ich lese gern.", "Berlin ist am größten."
+        if (/\b(gern|lieber|am liebsten|interessant|größer als|am größten|einen|keine|nicht)\b/.test(text) && text.length > 10 && text.length < 80 && isGerman(text)) {
+            td.appendChild(createSpeakBtn(cleanForTTS(text)));
+        }
+    });
+
+    // ====== FINAL: Log total buttons ======
+    const totalButtons = document.querySelectorAll('.speak-btn').length;
+    console.log('🔊 Total audio buttons added: ' + totalButtons);
+});
+</script>
+
+</body>
+</html>
+
