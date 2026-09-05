@@ -16,16 +16,16 @@ const Q = [
 {sec:3, level:"A2", type:"fill", q:"Er gibt dem ___ (Junge → correct dative form) einen Ball.", answer:"Jungen", explain:"der Junge is N-Deklination: dem Jungen in Dative."},
 
 // ===== SECTION 4: CASE-FORCING PREPOSITIONS =====
-{sec:4, level:"A1", type:"mc", q:"Das Geschenk ist ___ dich. (für)", choices:["für","für dich","für dir","für den dich"], answer:"für dich", explain:"'für' is FUDGO → Accusative. 'dich' is the Acc form of du."},
+{sec:4, level:"A1", type:"mc", q:"Das Geschenk ist ___. (für + du)", choices:["für dich","für dir","für du","für den dich"], answer:"für dich", explain:"'für' is FUDGO → Accusative. 'dich' is the Acc form of du."},
 {sec:4, level:"A1", type:"mc", q:"Ich komme ___ dem Bus. (aus — case?)", choices:["Nominative","Accusative","Dative","Genitive"], answer:"Dative", explain:"'aus' always takes Dative."},
 {sec:4, level:"A2", type:"mc", q:"___ des Wetters bleibe ich zu Hause. (because of)", choices:["Wegen","Trotz","Während","Für"], answer:"Wegen", explain:"'wegen' = because of, takes Genitive."},
 {sec:4, level:"A2", type:"fill", q:"Ich fahre mit ___ Zug. (der Zug, Dative)", answer:"dem", explain:"'mit' forces Dative → mit dem Zug."},
 
 // ===== SECTION 4b: TWO-WAY PREPOSITIONS =====
-{sec:4, level:"A2", type:"mc", q:"Ich gehe in ___ Park. (movement, der Park)", choices:["der Park","den Park","dem Park","des Parks"], answer:"den Park", explain:"Two-way preposition + movement (wohin?) → Accusative."},
-{sec:4, level:"A2", type:"mc", q:"Ich sitze in ___ Park. (location, der Park)", choices:["der Park","den Park","dem Park","des Parks"], answer:"dem Park", explain:"Two-way preposition + location (wo?) → Dative."},
-{sec:4, level:"B1", type:"mc", q:"Er legt das Buch auf ___ Tisch. (movement, der Tisch)", choices:["der Tisch","den Tisch","dem Tisch","des Tisches"], answer:"den Tisch", explain:"legen = action of placing (movement) → Accusative."},
-{sec:4, level:"B1", type:"mc", q:"Das Buch liegt auf ___ Tisch. (location, der Tisch)", choices:["der Tisch","den Tisch","dem Tisch","des Tisches"], answer:"dem Tisch", explain:"liegen = state of resting (location) → Dative."},
+{sec:4, level:"A2", type:"mc", q:"Ich gehe in ___. (movement, der Park)", choices:["der Park","den Park","dem Park","des Parks"], answer:"den Park", explain:"Two-way preposition + movement (wohin?) → Accusative."},
+{sec:4, level:"A2", type:"mc", q:"Ich sitze in ___. (location, der Park)", choices:["der Park","den Park","dem Park","des Parks"], answer:"dem Park", explain:"Two-way preposition + location (wo?) → Dative."},
+{sec:4, level:"B1", type:"mc", q:"Er legt das Buch auf ___. (movement, der Tisch)", choices:["der Tisch","den Tisch","dem Tisch","des Tisches"], answer:"den Tisch", explain:"legen = action of placing (movement) → Accusative."},
+{sec:4, level:"B1", type:"mc", q:"Das Buch liegt auf ___. (location, der Tisch)", choices:["der Tisch","den Tisch","dem Tisch","des Tisches"], answer:"dem Tisch", explain:"liegen = state of resting (location) → Dative."},
 
 // ===== SECTION 5: ADJECTIVE ENDINGS =====
 {sec:5, level:"A2", type:"fill", q:"der kalt___ Kaffee (weak ending, Nom M)", answer:"e", explain:"After 'der' (shows case) → weak ending. Nom M weak = -e."},
@@ -161,7 +161,7 @@ const Q = [
 {sec:5, level:"B1", type:"fill", q:"mit meinem gut___ Freund (mixed ending, Dat M, possessive article)", answer:"en", explain:"Possessives take mixed endings like 'ein'. Dat M mixed = -en."},
 
 // ===== SECTION 6: WORD ORDER (more practice) =====
-{sec:6, level:"A1", type:"mc", q:"Which word order is correct?", choices:["Ich morgen fahre nach Berlin.","Morgen ich fahre nach Berlin.","Morgen fahre ich nach Berlin.","Fahre morgen ich nach Berlin."], answer:"Morgen fahre ich nach Berlin.", explain:"V2 rule: whatever comes first, the conjugated verb stays in position 2 — the subject moves after it."},
+{sec:6, level:"A1", type:"mc", q:"Which word order is correct? (time expression in Position 1)", choices:["Ich morgen fahre nach Berlin.","Morgen ich fahre nach Berlin.","Morgen fahre ich nach Berlin.","Fahre morgen ich nach Berlin."], answer:"Morgen fahre ich nach Berlin.", explain:"V2 rule: whatever comes first, the conjugated verb stays in position 2 — the subject moves after it."},
 {sec:6, level:"A2", type:"mc", q:"Which sentence correctly uses 'dass' (subordinating)?", choices:["Ich glaube, dass er kommt morgen.","Ich glaube, dass er morgen kommt.","Ich glaube, dass kommt er morgen.","Ich glaube dass, er morgen kommt."], answer:"Ich glaube, dass er morgen kommt.", explain:"'dass' is subordinating → sends the conjugated verb to the very end of its clause."},
 {sec:6, level:"B1", type:"mc", q:"Which correctly places a pronoun object and a noun object together?", choices:["Ich gebe es dem Mann.","Ich gebe dem Mann es.","Ich gebe es zum Mann.","Ich gebe dem Mann zu es."], answer:"Ich gebe es dem Mann.", explain:"When one object is a pronoun and the other a noun, the pronoun comes first regardless of case."},
 
@@ -244,7 +244,7 @@ const Q = [
 // ===== SECTION 24: TOP 25 IRREGULAR VERBS (previously untested) =====
 {sec:24, level:"A2", type:"fill", q:"Präteritum of 'gehen' (er-form)", answer:"ging", explain:"gehen → ging → ist gegangen (irregular, one of the Top 25)."},
 {sec:24, level:"A2", type:"fill", q:"Partizip II of 'nehmen'", answer:"genommen", explain:"nehmen → nahm → hat genommen."},
-{sec:24, level:"B1", type:"mc", q:"Welches Hilfsverb braucht 'laufen' im Perfekt?", choices:["haben","sein","werden","können"], answer:"sein", explain:"laufen = movement → sein: ist gelaufen."},
+{sec:24, level:"B1", type:"mc", q:"Ich bin drei Kilometer gelaufen. Welches Hilfsverb braucht 'laufen' hier?", choices:["haben","sein","werden","können"], answer:"sein", explain:"As a change of location (A→B), 'laufen' takes 'sein' by default: ist gelaufen. Note this isn't absolute — 'Ich habe eine Stunde gelaufen' (haben) is also used when the activity/duration itself, not the destination, is in focus."},
 {sec:24, level:"A1", type:"fill", q:"Präteritum of 'haben' (ich-form)", answer:"hatte", explain:"haben → hatte → hat gehabt (one of the two most common irregulars, alongside sein → war)."},
 {sec:24, level:"B1", type:"fill", q:"Partizip II of 'bleiben' (irregular, takes sein)", answer:"geblieben", explain:"bleiben → blieb → ist geblieben."},
 {sec:24, level:"B1", type:"mc", q:"Welches Verb bedeutet 'to know' im Sinne von Fakten (nicht Personen)?", choices:["kennen","wissen","denken","können"], answer:"wissen", explain:"wissen = to know facts (ich weiß); kennen = to know people/places (ich kenne)."},
