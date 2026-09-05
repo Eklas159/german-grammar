@@ -274,9 +274,26 @@
         @media print {
             .speak-btn, .audio-controls { display: none !important; }
         }
+    .reveal-wrap{cursor:pointer;display:inline-block;vertical-align:middle;}
+    .reveal-wrap .reveal-prompt{color:#0d47a1;background:#e3f2fd;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:bold;font-style:normal;white-space:nowrap;}
+    .reveal-wrap .reveal-answer{display:none;color:#1b5e20;background:#e8f5e9;padding:2px 9px;border-radius:10px;font-weight:bold;font-style:normal;}
+    .reveal-wrap.revealed .reveal-prompt{display:none;}
+    .reveal-wrap.revealed .reveal-answer{display:inline;}
+    @media print{
+        .reveal-wrap .reveal-prompt{display:none;}
+        .reveal-wrap .reveal-answer{display:inline;}
+    }
     </style>
 </head>
 <body>
+<div style="background:#0d0d0d;padding:6px 10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:11px">
+  <a href="https://eklas159.github.io/german-grammar/hub.html" style="color:#ffca28;text-decoration:none;font-weight:bold">🏠 Hub</a>
+  <a href="https://eklas159.github.io/german-grammar/" style="color:#bbdefb;text-decoration:none">📖 Grammar</a>
+  <a href="https://eklas159.github.io/german-voc/" style="color:#bbdefb;text-decoration:none">📚 Vocab</a>
+  <a href="https://eklas159.github.io/german-voc/srs.html" style="color:#bbdefb;text-decoration:none">🧠 SRS</a>
+  <a href="https://eklas159.github.io/german-grammar/quiz.html" style="color:#bbdefb;text-decoration:none">📝 Quiz</a>
+  <a href="https://eklas159.github.io/german-grammar/study-plan.html" style="color:#bbdefb;text-decoration:none">🎯 Study Plan</a>
+</div>
 
 <h1>🇩🇪 THE ULTIMATE GERMAN FLUENCY BUILDER SYSTEM</h1>
 <p class="subtitle">Complete Grammar Engine • Engineered for Permanent Retention, Exam Domination & Real-World Fluency (A1 → B2+) • v3.5 — Enhanced with 100+ Examples</p>
@@ -393,7 +410,7 @@ function s(text) {
 <p style="font-size:8pt; color:#666; text-align:center; margin-bottom:12px;">👆 This color code applies to highlighted example sentences below. It helps your brain instantly spot grammar patterns.</p>
 
 <!-- ============ SECTION 1: CASE DECISION FLOWCHART ============ -->
-<h2>1. 🧭 CASE-DECISION FLOWCHART (Use This First!)</h2>
+<h2 id="section-1">1. 🧭 CASE-DECISION FLOWCHART (Use This First!)</h2>
 <p>Before declining anything, run through this mental algorithm:</p>
 
 <div class="flowchart">
@@ -470,7 +487,7 @@ function s(text) {
 </table>
 
 <!-- ============ SECTION 2: CASES ============ -->
-<h2>2. THE 4-CASE MASTER FRAMEWORK</h2>
+<h2 id="section-2">2. THE 4-CASE MASTER FRAMEWORK</h2>
 <p>Every noun in German has a <strong>job</strong> (Case). Identify the job → apply the correct article instantly.</p>
 
 <table>
@@ -587,7 +604,7 @@ function s(text) {
 = The man gives the woman the key of the house.</div>
 
 <!-- ============ SECTION 3: N-DEKLINATION ============ -->
-<h2>3. N-DEKLINATION (Weak Noun Declension)</h2>
+<h2 id="section-3">3. N-DEKLINATION (Weak Noun Declension)</h2>
 <p>A special group of <strong>masculine nouns</strong> that add <strong>-(e)n</strong> in ALL cases except Nominative singular.</p>
 
 <table>
@@ -668,7 +685,7 @@ function s(text) {
 </table>
 
 <!-- ============ SECTION 4: PREPOSITIONS ============ -->
-<h2>4. CASE-FORCING PREPOSITIONS (Non-Negotiable)</h2>
+<h2 id="section-4">4. CASE-FORCING PREPOSITIONS (Non-Negotiable)</h2>
 
 <div class="two-col">
     <div class="section-box">
@@ -753,7 +770,7 @@ function s(text) {
 • <strong>setzen</strong> (to set/seat → ACC) vs. <strong>sitzen</strong> (to sit → DAT)</div>
 
 <!-- ============ SECTION 5: ADJECTIVE ENDINGS (FULL SYSTEM) ============ -->
-<h2>5. THE COMPLETE ADJECTIVE ENDING ENGINE</h2>
+<h2 id="section-5">5. THE COMPLETE ADJECTIVE ENDING ENGINE</h2>
 
 <div class="rule-box">
     <strong>The Golden Principle:</strong> The case signal (R/N/M/S/E) MUST appear somewhere before the noun. Either the article carries it, or the adjective must.<br><br>
@@ -811,7 +828,7 @@ function s(text) {
 </table>
 
 <!-- ============ SECTION 6: WORD ORDER ============ -->
-<h2>6. WORD ORDER — THE IRON RULES</h2>
+<h2 id="section-6">6. WORD ORDER — THE IRON RULES</h2>
 
 <h3>Rule 1: V2 — The Verb is ALWAYS Position 2 in Main Clauses</h3>
 <table class="compact">
@@ -839,7 +856,7 @@ function s(text) {
 <p class="example"><span class="c-nom">Ich</span> <span class="c-modal">will</span> morgen nach Berlin <span class="c-inf">fahren</span>. | <span class="c-nom">Ich</span> <span class="c-verb">habe</span> gestern ein Buch <span class="c-part">gelesen</span>.</p>
 
 <!-- ============ SECTION 7: VERB CONJUGATION ============ -->
-<h2>7. VERB CONJUGATION ENGINE</h2>
+<h2 id="section-7">7. VERB CONJUGATION ENGINE</h2>
 
 <h3>A. Present Tense (Präsens)</h3>
 <table>
@@ -925,7 +942,7 @@ function s(text) {
 </div>
 
 <!-- ============ SECTION 8: MODAL VERBS ============ -->
-<h2 class="page-break">8. MODAL VERB COMMAND CENTER</h2>
+<h2 class="page-break" id="section-8">8. MODAL VERB COMMAND CENTER</h2>
 <p>Modals take Position 2 (conjugated); the main verb goes to the END as infinitive.</p>
 
 <table>
@@ -960,7 +977,7 @@ function s(text) {
 </div>
 
 <!-- ============ SECTION 9: NEGATION ============ -->
-<h2>9. NEGATION SYSTEM</h2>
+<h2 id="section-9">9. NEGATION SYSTEM</h2>
 
 <div class="two-col">
     <div class="section-box">
@@ -1006,7 +1023,7 @@ function s(text) {
 </table>
 
 <!-- ============ SECTION 10: PRONOUNS ============ -->
-<h2>10. PRONOUN CASE CHART</h2>
+<h2 id="section-10">10. PRONOUN CASE CHART</h2>
 
 <table>
     <tr><th>Nominative</th><th>Accusative</th><th>Dative</th><th>English</th></tr>
@@ -1035,7 +1052,7 @@ function s(text) {
 </table>
 
 <!-- ============ SECTION 11: CONNECTORS ============ -->
-<h2>11. CONNECTORS & CONJUNCTIONS</h2>
+<h2 id="section-11">11. CONNECTORS & CONJUNCTIONS</h2>
 
 <table class="compact">
     <tr><th>Type</th><th>Word Order Effect</th><th>Conjunctions</th></tr>
@@ -1075,7 +1092,7 @@ function s(text) {
 </div>
 
 <!-- ============ SECTION 12: REFLEXIVE VERBS ============ -->
-<h2>12. REFLEXIVE VERBS</h2>
+<h2 id="section-12">12. REFLEXIVE VERBS</h2>
 <div class="rule-box">
     Reflexive pronoun = Accusative (mich/dich/sich/uns/euch/sich) unless verb demands Dative.<br>
     <strong>Rule:</strong> If there's ANOTHER accusative object in the sentence → reflexive becomes Dative.
@@ -1110,7 +1127,7 @@ function s(text) {
 <div class="mnemonic">🧠 <strong>Quick Test:</strong> Is there a body part or separate object being acted on? → YES = Dative reflexive. NO = Accusative reflexive.</div>
 
 <!-- ============ SECTION 13: SEPARABLE VERBS ============ -->
-<h2>13. SEPARABLE & INSEPARABLE VERBS</h2>
+<h2 id="section-13">13. SEPARABLE & INSEPARABLE VERBS</h2>
 
 <div class="two-col">
     <div class="section-box">
@@ -1144,7 +1161,7 @@ function s(text) {
 besuchen → <strong>besucht</strong> (NOT gebesucht) | verstehen → <strong>verstanden</strong> | erzählen → <strong>erzählt</strong> | empfehlen → <strong>empfohlen</strong></div>
 
 <!-- ============ SECTION 14: VERBS WITH CASES ============ -->
-<h2>14. VERBS THAT FORCE A SPECIFIC CASE</h2>
+<h2 id="section-14">14. VERBS THAT FORCE A SPECIFIC CASE</h2>
 
 <div class="two-col">
     <div class="section-box">
@@ -1200,7 +1217,7 @@ besuchen → <strong>besucht</strong> (NOT gebesucht) | verstehen → <strong>ve
 But if both are pronouns: Accusative comes FIRST → <span class="example">Ich gebe <strong>es ihm</strong>.</span> (NOT: ihm es)</div>
 
 <!-- ============ SECTION 15: COMPARISON & IRREGULAR ============ -->
-<h2>15. COMPARISON (Komparativ & Superlativ) + IRREGULAR FORMS</h2>
+<h2 id="section-15">15. COMPARISON (Komparativ & Superlativ) + IRREGULAR FORMS</h2>
 
 <div class="rule-box">
     <strong>Regular Pattern:</strong><br>
@@ -1252,7 +1269,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 </div>
 
 <!-- ============ SECTION 16: CONDITIONAL ============ -->
-<h2>16. KONJUNKTIV II (Would/Could — Polite & Hypothetical)</h2>
+<h2 id="section-16">16. KONJUNKTIV II (Would/Could — Polite & Hypothetical)</h2>
 
 <table class="compact">
     <tr><th></th><th>würde + Inf. (would)</th><th>hätte (would have)</th><th>wäre (would be)</th><th>könnte (could)</th></tr>
@@ -1280,7 +1297,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 </table>
 
 <!-- ============ SECTION 17: RELATIVE CLAUSES ============ -->
-<h2>17. RELATIVE CLAUSES</h2>
+<h2 id="section-17">17. RELATIVE CLAUSES</h2>
 <div class="rule-box">
     Relative pronoun = definite article (der/die/das/die) matching the <strong>gender</strong> of the noun BUT taking the <strong>case</strong> required by its role in the relative clause. Verb goes to END.
 </div>
@@ -1353,7 +1370,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 <div class="mnemonic">🧠 <strong>2-Step Process:</strong> 1) Find the noun's gender (der Mann = M). 2) Ask: What role does the pronoun play INSIDE the relative clause? → That gives you the case. Combine gender + case = correct pronoun.</div>
 
 <!-- ============ SECTION 18: VERB + PREPOSITION ============ -->
-<h2>18. VERB + PREPOSITION FIXED COMBINATIONS</h2>
+<h2 id="section-18">18. VERB + PREPOSITION FIXED COMBINATIONS</h2>
 <p>These are <strong>fixed marriages</strong> — you cannot guess them, you must memorize the pair + case.</p>
 
 <div class="two-col">
@@ -1426,7 +1443,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 </table>
 
 <!-- ============ SECTION 19: PASSIVE ============ -->
-<h2>19. PASSIVE VOICE (Passiv)</h2>
+<h2 id="section-19">19. PASSIVE VOICE (Passiv)</h2>
 <div class="rule-box">
     <strong>Formula:</strong> werden (conjugated) + Partizip II (end)<br>
     <strong>With agent:</strong> von + Dative = "by" (who does the action)
@@ -1477,7 +1494,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 <div class="mnemonic">🧠 <strong>Note:</strong> "worden" (not "geworden") is used in Perfekt Passiv: Das Haus ist gebaut <strong>worden</strong>.</div>
 
 <!-- ============ SECTION 20: ZU + INFINITIVE ============ -->
-<h2>20. ZU + INFINITIVE CONSTRUCTIONS</h2>
+<h2 id="section-20">20. ZU + INFINITIVE CONSTRUCTIONS</h2>
 
 <div class="rule-box">
     <strong>When to use "zu + Infinitive":</strong><br>
@@ -1497,7 +1514,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 </div>
 
 <!-- ============ SECTION 21: POSSESSIVE PRONOUNS ============ -->
-<h2>21. POSSESSIVE PRONOUNS (my, your, his...)</h2>
+<h2 id="section-21">21. POSSESSIVE PRONOUNS (my, your, his...)</h2>
 <p>Possessives decline <strong>exactly like "ein"</strong> — same endings, every case.</p>
 
 <table class="compact">
@@ -1514,7 +1531,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 <span class="example">Das ist <strong>mein</strong> Buch (Nom N). | Ich sehe <strong>seinen</strong> Hund (Acc M). | mit <strong>meiner</strong> Mutter (Dat F).</span></div>
 
 <!-- ============ SECTION 22: IMPERATIVE ============ -->
-<h2>22. IMPERATIVE (Commands)</h2>
+<h2 id="section-22">22. IMPERATIVE (Commands)</h2>
 
 <table>
     <tr><th>Form</th><th>How to Build</th><th>machen</th><th>lesen</th><th>fahren</th><th>sein</th></tr>
@@ -1541,7 +1558,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 </table>
 
 <!-- ============ SECTION 23: NOUN GENDER ============ -->
-<h2>23. NOUN GENDER PREDICTION SYSTEM</h2>
+<h2 id="section-23">23. NOUN GENDER PREDICTION SYSTEM</h2>
 <p>You can predict ~80% of noun genders using these ending patterns:</p>
 
 <div class="two-col">
@@ -1583,7 +1600,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 <div class="mnemonic">🧠 <strong>Golden Rule:</strong> -ung, -heit, -keit, -schaft = ALWAYS feminine (die). No exceptions!</div>
 
 <!-- ============ SECTION 24: IRREGULAR VERBS ============ -->
-<h2>24. TOP 25 IRREGULAR VERBS (Must Memorize)</h2>
+<h2 id="section-24">24. TOP 25 IRREGULAR VERBS (Must Memorize)</h2>
 
 <table class="compact">
     <tr><th>Infinitive</th><th>Meaning</th><th>du/er (Present)</th><th>Präteritum</th><th>Partizip II</th><th>Aux</th></tr>
@@ -1615,7 +1632,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 </table>
 
 <!-- ============ SECTION 25: PLURAL ============ -->
-<h2>25. NOUN PLURAL FORMATION PATTERNS</h2>
+<h2 id="section-25">25. NOUN PLURAL FORMATION PATTERNS</h2>
 
 <table class="compact">
     <tr><th>Pattern</th><th>Typical Gender</th><th>Singular → Plural</th></tr>
@@ -1628,7 +1645,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 <div class="mnemonic">🧠 <strong>Safe bet:</strong> ~90% of feminine nouns take <strong>-(e)n</strong> in plural. Neuter often takes -er. When in doubt, learn the plural WITH the noun!</div>
 
 <!-- ============ SECTION 26: HIGH-FREQUENCY PATTERNS ============ -->
-<h2>26. HIGH-FREQUENCY SENTENCE PATTERNS</h2>
+<h2 id="section-26">26. HIGH-FREQUENCY SENTENCE PATTERNS</h2>
 
 <table class="compact">
     <tr><th>Pattern</th><th>Structure</th><th>Example</th></tr>
@@ -1646,7 +1663,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 </table>
 
 <!-- ============ SECTION 27: COMMON ERRORS ============ -->
-<h2>27. ⚠️ HIGH-DANGER ERROR ELIMINATION ZONE</h2>
+<h2 id="section-27">27. ⚠️ HIGH-DANGER ERROR ELIMINATION ZONE</h2>
 
 <table>
     <tr><th>❌ DEADLY MISTAKE</th><th>✅ CORRECT GERMAN</th><th>Why</th></tr>
@@ -1713,7 +1730,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 </table>
 
 <!-- ============ SECTION 28: NUMBERS & TIME ============ -->
-<h2>28. QUICK REFERENCE: NUMBERS, TIME & QUESTIONS</h2>
+<h2 id="section-28">28. QUICK REFERENCE: NUMBERS, TIME & QUESTIONS</h2>
 
 <div class="two-col">
     <div class="section-box">
@@ -1753,7 +1770,7 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 </div>
 
 <!-- ============ SECTION 29: FLUENCY PHRASES ============ -->
-<h2>29. FLUENCY ACCELERATOR: 30 INSTANT-USE SENTENCE FRAMES</h2>
+<h2 id="section-29">29. FLUENCY ACCELERATOR: 30 INSTANT-USE SENTENCE FRAMES</h2>
 
 <table class="compact">
     <tr><th>#</th><th>Frame</th><th>Example</th></tr>
@@ -1790,28 +1807,28 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 </table>
 
 <!-- ============ SECTION 30: PRACTICE PROMPTS ============ -->
-<h2 class="page-break">30. 🏋️ ACTIVE RECALL PRACTICE ZONE</h2>
-<p><strong>Instructions:</strong> Cover the answers. Fill in each blank, then check. Do this daily for 21 days.</p>
+<h2 class="page-break" id="section-30">30. 🏋️ ACTIVE RECALL PRACTICE ZONE</h2>
+<p><strong>Instructions:</strong> Say or write your answer for each blank BEFORE clicking the blue "Show answer" button to check it — answers are hidden by default so this is genuine active recall, not just reading. Do this daily for 21 days. (When printed, answers appear automatically so you can cover them with your hand instead.)</p>
 
 <div class="practice-box">
     <h4>A) Cases & Articles — Fill the correct article/ending:</h4>
     <ol>
-        <li>Ich gebe <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Frau (Dat, die) ein Geschenk. <em style="color:#999;">[der]</em></li>
-        <li>Er kauft <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Buch (Acc, das) für seinen Sohn. <em style="color:#999;">[das]</em></li>
-        <li>Wir fahren mit <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Bus (Dat, der). <em style="color:#999;">[dem]</em></li>
-        <li>Das ist das Auto <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Lehrers (Gen, der). <em style="color:#999;">[des]</em></li>
-        <li>Ich helfe <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Studenten (Dat, N-Dekl). <em style="color:#999;">[dem]</em></li>
+        <li>Ich gebe <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Frau (Dat, die) ein Geschenk. <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">der</span></span></li>
+        <li>Er kauft <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Buch (Acc, das) für seinen Sohn. <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">das</span></span></li>
+        <li>Wir fahren mit <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Bus (Dat, der). <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">dem</span></span></li>
+        <li>Das ist das Auto <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Lehrers (Gen, der). <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">des</span></span></li>
+        <li>Ich helfe <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Studenten (Dat, N-Dekl). <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">dem</span></span></li>
     </ol>
 </div>
 
 <div class="practice-box">
     <h4>B) Adjective Endings — Fill the correct ending:</h4>
     <ol>
-        <li>Das ist ein schön<span class="blank">&nbsp;&nbsp;&nbsp;</span> Haus. (Mixed, Nom N) <em style="color:#999;">[-es]</em></li>
-        <li>Ich trinke den kalt<span class="blank">&nbsp;&nbsp;&nbsp;</span> Kaffee. (Weak, Acc M) <em style="color:#999;">[-en]</em></li>
-        <li>Frisch<span class="blank">&nbsp;&nbsp;&nbsp;</span> Milch schmeckt gut. (Strong, Nom F) <em style="color:#999;">[-e]</em></li>
-        <li>Mit einem neu<span class="blank">&nbsp;&nbsp;&nbsp;</span> Computer (Mixed, Dat M) <em style="color:#999;">[-en]</em></li>
-        <li>Die klein<span class="blank">&nbsp;&nbsp;&nbsp;</span> Kinder spielen draußen. (Weak, Nom Pl) <em style="color:#999;">[-en]</em></li>
+        <li>Das ist ein schön<span class="blank">&nbsp;&nbsp;&nbsp;</span> Haus. (Mixed, Nom N) <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">-es</span></span></li>
+        <li>Ich trinke den kalt<span class="blank">&nbsp;&nbsp;&nbsp;</span> Kaffee. (Weak, Acc M) <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">-en</span></span></li>
+        <li>Frisch<span class="blank">&nbsp;&nbsp;&nbsp;</span> Milch schmeckt gut. (Strong, Nom F) <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">-e</span></span></li>
+        <li>Mit einem neu<span class="blank">&nbsp;&nbsp;&nbsp;</span> Computer (Mixed, Dat M) <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">-en</span></span></li>
+        <li>Die klein<span class="blank">&nbsp;&nbsp;&nbsp;</span> Kinder spielen draußen. (Weak, Nom Pl) <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">-en</span></span></li>
     </ol>
 </div>
 
@@ -1819,48 +1836,48 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
     <h4>C) Word Order — Rewrite correctly:</h4>
     <ol>
         <li>Rewrite with "weil": Ich bin müde. (Grund: ich habe schlecht geschlafen)<br>
-            → Ich bin müde, weil ich schlecht geschlafen <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>. <em style="color:#999;">[habe]</em></li>
+            → Ich bin müde, weil ich schlecht geschlafen <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>. <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">habe</span></span></li>
         <li>Add "deshalb": Er ist krank. Er bleibt zu Hause.<br>
-            → Er ist krank. Deshalb <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> er zu Hause. <em style="color:#999;">[bleibt]</em></li>
+            → Er ist krank. Deshalb <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> er zu Hause. <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">bleibt</span></span></li>
         <li>Subordinate with "obwohl": Es regnet. Ich gehe spazieren.<br>
-            → Obwohl es <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, gehe ich spazieren. <em style="color:#999;">[regnet]</em></li>
+            → Obwohl es <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, gehe ich spazieren. <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">regnet</span></span></li>
     </ol>
 </div>
 
 <div class="practice-box">
     <h4>D) Verb Forms — Fill Perfekt or Plusquamperfekt:</h4>
     <ol>
-        <li>Ich <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> gestern nach Berlin <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>. (fahren, Perfekt) <em style="color:#999;">[bin ... gefahren]</em></li>
-        <li>Nachdem er <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, ging er ins Bett. (essen, Plusquam.) <em style="color:#999;">[gegessen hatte]</em></li>
-        <li>Sie <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> das Buch schon <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>. (lesen, Perfekt) <em style="color:#999;">[hat ... gelesen]</em></li>
+        <li>Ich <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> gestern nach Berlin <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>. (fahren, Perfekt) <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">bin ... gefahren</span></span></li>
+        <li>Nachdem er <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, ging er ins Bett. (essen, Plusquam.) <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">gegessen hatte</span></span></li>
+        <li>Sie <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> das Buch schon <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>. (lesen, Perfekt) <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">hat ... gelesen</span></span></li>
     </ol>
 </div>
 
 <div class="practice-box">
     <h4>E) Verb + Preposition — Fill preposition + correct article:</h4>
     <ol>
-        <li>Ich warte <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Bus. (warten + ?) <em style="color:#999;">[auf den]</em></li>
-        <li>Er träumt <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Urlaub. (träumen + ?, der Urlaub) <em style="color:#999;">[von dem / vom]</em></li>
-        <li>Ich interessiere mich <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Musik. (sich interessieren + ?) <em style="color:#999;">[für]</em></li>
+        <li>Ich warte <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Bus. (warten + ?) <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">auf den</span></span></li>
+        <li>Er träumt <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Urlaub. (träumen + ?, der Urlaub) <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">von dem / vom</span></span></li>
+        <li>Ich interessiere mich <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Musik. (sich interessieren + ?) <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">für</span></span></li>
     </ol>
 </div>
 
 <div class="practice-box">
     <h4>F) N-Deklination — Fill the correct form:</h4>
     <ol>
-        <li>Ich sehe den <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (Journalist) jeden Tag. <em style="color:#999;">[Journalisten]</em></li>
-        <li>Er gibt dem <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (Patient) eine Tablette. <em style="color:#999;">[Patienten]</em></li>
-        <li>Das Büro des <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (Präsident) ist groß. <em style="color:#999;">[Präsidenten]</em></li>
+        <li>Ich sehe den <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (Journalist) jeden Tag. <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">Journalisten</span></span></li>
+        <li>Er gibt dem <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (Patient) eine Tablette. <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">Patienten</span></span></li>
+        <li>Das Büro des <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (Präsident) ist groß. <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">Präsidenten</span></span></li>
     </ol>
 </div>
 
 <div class="practice-box">
     <h4>G) Comparison — Fill comparative or superlative:</h4>
     <ol>
-        <li>Dieses Buch ist <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (gut) als das andere. <em style="color:#999;">[besser]</em></li>
-        <li>Sie spricht am <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (viel) in der Klasse. <em style="color:#999;">[meisten]</em></li>
-        <li>Im Winter ist es <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (kalt) als im Herbst. <em style="color:#999;">[kälter]</em></li>
-        <li>Er schwimmt am <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (gern). <em style="color:#999;">[liebsten]</em></li>
+        <li>Dieses Buch ist <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (gut) als das andere. <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">besser</span></span></li>
+        <li>Sie spricht am <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (viel) in der Klasse. <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">meisten</span></span></li>
+        <li>Im Winter ist es <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (kalt) als im Herbst. <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">kälter</span></span></li>
+        <li>Er schwimmt am <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (gern). <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">liebsten</span></span></li>
     </ol>
 </div>
 
@@ -1868,9 +1885,9 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
     <h4>H) trotzdem vs. obwohl — Choose & build correctly:</h4>
     <ol>
         <li>"Although it's expensive, I buy it." (use obwohl):<br>
-            → <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <em style="color:#999;">[Obwohl es teuer ist, kaufe ich es.]</em></li>
+            → <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">Obwohl es teuer ist, kaufe ich es.</span></span></li>
         <li>"It's expensive. Nevertheless I buy it." (use trotzdem):<br>
-            → Es ist teuer. <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <em style="color:#999;">[Trotzdem kaufe ich es.]</em></li>
+            → Es ist teuer. <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="reveal-wrap" onclick="this.classList.toggle('revealed')"><span class="reveal-prompt">👁 Show answer</span><span class="reveal-answer">Trotzdem kaufe ich es.</span></span></li>
     </ol>
 </div>
 

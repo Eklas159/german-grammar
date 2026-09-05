@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German Grammar Quiz — Test Yourself (A1–B1)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;font-size:14px;color:#1a1a1a;background:#f5f5f5}
+.header{background:#0d47a1;color:#fff;padding:15px 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.header h1{font-size:20px;text-align:center;margin-bottom:6px}
+.header .subtitle{font-size:11px;text-align:center;opacity:.85;margin-bottom:10px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.level-btn{padding:4px 14px;border:2px solid #fff;background:transparent;color:#fff;border-radius:20px;cursor:pointer;font-size:12px;font-weight:bold}
+.level-btn.active,.level-btn:hover{background:#fff;color:#0d47a1}
+a.nav-link{color:#bbdefb;font-size:11px;text-decoration:none}
+a.nav-link:hover{text-decoration:underline}
+.container{max-width:600px;margin:0 auto;padding:16px}
+.progress-line{display:flex;justify-content:space-between;font-size:12px;color:#555;margin-bottom:8px}
+.progress-bar-wrap{background:#e0e0e0;border-radius:10px;height:8px;overflow:hidden;margin-bottom:16px}
+.progress-bar{background:#1565c0;height:100%;transition:width .3s}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:22px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.sec-tag{display:inline-block;background:#e3f2fd;color:#0d47a1;font-size:11px;font-weight:bold;padding:2px 9px;border-radius:10px;margin-bottom:10px}
+.q-text{font-size:17px;font-weight:600;margin-bottom:16px;line-height:1.4}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice-btn{padding:11px;border:2px solid #ddd;border-radius:8px;background:#fafafa;text-align:left;font-size:14px;cursor:pointer;transition:.15s}
+.choice-btn:hover{border-color:#1565c0}
+.choice-btn.correct{background:#e8f5e9;border-color:#43a047;font-weight:bold}
+.choice-btn.wrong{background:#ffebee;border-color:#e53935}
+.type-input{width:100%;padding:11px;font-size:15px;border:2px solid #ccc;border-radius:8px;text-align:center}
+.type-input:focus{outline:none;border-color:#1565c0}
+.check-btn{margin-top:10px;padding:10px 20px;border:none;border-radius:20px;background:#0d47a1;color:#fff;font-size:13px;cursor:pointer;width:100%}
+.explain-box{margin-top:14px;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
+.explain-correct{background:#e8f5e9;color:#1b5e20}
+.explain-wrong{background:#ffebee;color:#b71c1c}
+.next-btn{margin-top:14px;padding:10px 20px;border:none;border-radius:20px;background:#37474f;color:#fff;font-size:13px;cursor:pointer;width:100%}
+.section-link{font-size:12px;margin-top:8px;display:inline-block}
+.result-screen{text-align:center;padding:20px}
+.result-screen h2{color:#0d47a1;margin-bottom:6px;font-size:24px}
+.score-circle{font-size:40px;font-weight:bold;color:#1565c0;margin:14px 0}
+.review-item{text-align:left;background:#fff3e0;border-radius:8px;padding:10px;margin-top:8px;font-size:13px}
+.review-item b{color:#e65100}
+.action-row{display:flex;gap:10px;margin-top:16px;justify-content:center}
+.action-row button{padding:9px 16px;border:none;border-radius:20px;background:#0d47a1;color:#fff;font-size:13px;cursor:pointer}
+.action-row button.secondary{background:#eee;color:#333}
+.footer{text-align:center;padding:15px;font-size:11px;color:#888;border-top:2px solid #0d47a1;margin-top:20px}
+</style>
+</head>
+<body>
+<div style="background:#0d0d0d;padding:6px 10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:11px">
+  <a href="https://eklas159.github.io/german-grammar/hub.html" style="color:#ffca28;text-decoration:none;font-weight:bold">🏠 Hub</a>
+  <a href="https://eklas159.github.io/german-grammar/" style="color:#bbdefb;text-decoration:none">📖 Grammar</a>
+  <a href="https://eklas159.github.io/german-voc/" style="color:#bbdefb;text-decoration:none">📚 Vocab</a>
+  <a href="https://eklas159.github.io/german-voc/srs.html" style="color:#bbdefb;text-decoration:none">🧠 SRS</a>
+  <a href="https://eklas159.github.io/german-grammar/quiz.html" style="color:#bbdefb;text-decoration:none">📝 Quiz</a>
+  <a href="https://eklas159.github.io/german-grammar/study-plan.html" style="color:#bbdefb;text-decoration:none">🎯 Study Plan</a>
+</div>
+<div class="header">
+  <h1>📝 German Grammar Quiz</h1>
+  <p class="subtitle">Auto-checked questions pulled from every major A1–B1 grammar topic</p>
+  <div class="controls">
+    <button class="level-btn active" data-level="all">All Levels</button>
+    <button class="level-btn" data-level="A1">A1</button>
+    <button class="level-btn" data-level="A2">A2</button>
+    <button class="level-btn" data-level="B1">B1</button>
+  </div>
+  <div class="controls" style="margin-top:6px">
+    <a class="nav-link" href="index.html">← Full grammar reference</a>
+  </div>
+</div>
+
+<div class="container">
+  <div id="quizArea"></div>
+</div>
+
+<div class="footer">
+  <strong>German Grammar Quiz</strong> • 172 questions across all 29 topics: cases, adjective endings, word order,
+  verb tenses, modals, prepositions, reflexives, relative clauses, passive voice, possessives, irregular verbs,
+  high-danger error patterns, and more
+</div>
+
+<script src="quiz-data.js"></script>
+<script>
+let activeLevel = 'all';
+let deck = [];
+let idx = 0;
+let score = 0;
+let wrongAnswers = [];
+let currentAnswered = false;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function startQuiz(){
+  const pool = Q.filter(q => activeLevel==='all' || q.level===activeLevel);
+  deck = shuffle(pool).slice(0, 20);
+  idx = 0; score = 0; wrongAnswers = [];
+  renderQuestion();
+}
+
+function levenshtein(a,b){
+  a=a.toLowerCase().trim(); b=b.toLowerCase().trim();
+  const m=a.length,n=b.length;
+  const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);
+  for(let j=0;j<=n;j++) d[0][j]=j;
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++)
+    d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]:1+Math.min(d[i-1][j],d[i][j-1],d[i-1][j-1]);
+  return d[m][n];
+}
+function fuzzyOk(input, target){
+  const a=input.toLowerCase().trim(), b=target.toLowerCase().trim();
+  if(a===b) return true;
+  if(a==='') return false;
+  // Short answers (case endings like "-en", pronouns like "dem"/"des", 4-letter
+  // words like "kann"/"mich") must match exactly — one-letter typo tolerance on
+  // a 1-4 letter answer would accept a genuinely different, wrong grammatical
+  // form (e.g. typing "dem" when the answer is "des"). Fuzzy tolerance only
+  // kicks in for longer words, where it forgives real typos without masking
+  // wrong answers.
+  if(b.length <= 4) return false;
+  return levenshtein(a,b) <= Math.max(1, Math.floor(b.length*0.2));
+}
+
+function renderQuestion(){
+  currentAnswered = false;
+  if(idx >= deck.length){ renderResults(); return; }
+  const q = deck[idx];
+  const pct = Math.round((idx/deck.length)*100);
+  let html = `
+    <div class="progress-line"><span>Question ${idx+1} of ${deck.length}</span><span>Score: ${score}</span></div>
+    <div class="progress-bar-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+    <div class="card">
+      <span class="sec-tag">${q.level} • Grammar Section ${q.sec}</span>
+      <div class="q-text">${q.q}</div>`;
+
+  if(q.type === 'mc'){
+    html += `<div class="choices" id="choicesArea">`;
+    shuffle(q.choices).forEach(c => {
+      html += `<button class="choice-btn" onclick="answerMC(this,'${c.replace(/'/g,"\\'")}')">${c}</button>`;
+    });
+    html += `</div>`;
+  } else {
+    html += `<input type="text" class="type-input" id="typeInput" autocomplete="off" autocapitalize="off" placeholder="Type your answer...">
+      <button class="check-btn" onclick="answerType()">Check</button>`;
+  }
+  html += `<div id="explainArea"></div></div>`;
+  document.getElementById('quizArea').innerHTML = html;
+
+  if(q.type === 'fill'){
+    const inp = document.getElementById('typeInput');
+    inp.focus();
+    inp.addEventListener('keydown', e => { if(e.key==='Enter') answerType(); });
+  }
+}
+
+function showExplain(correct, explain, sec){
+  const cls = correct ? 'explain-correct' : 'explain-wrong';
+  const label = correct ? '✓ Correct!' : '✗ Not quite.';
+  document.getElementById('explainArea').innerHTML = `
+    <div class="explain-box ${cls}"><b>${label}</b> ${explain}
+      <br><a class="section-link" href="index.html#section-${sec}" target="_blank">Review Section ${sec} →</a>
+    </div>
+    <button class="next-btn" onclick="nextQuestion()">Next →</button>`;
+}
+
+function answerMC(btn, choice){
+  if(currentAnswered) return;
+  currentAnswered = true;
+  const q = deck[idx];
+  const correct = choice === q.answer;
+  document.querySelectorAll('#choicesArea .choice-btn').forEach(b=>{
+    b.disabled = true;
+    if(b.textContent === q.answer) b.classList.add('correct');
+    else if(b === btn) b.classList.add('wrong');
+  });
+  if(correct) score++;
+  else wrongAnswers.push(q);
+  showExplain(correct, q.explain, q.sec);
+}
+
+function answerType(){
+  if(currentAnswered) return;
+  currentAnswered = true;
+  const q = deck[idx];
+  const val = document.getElementById('typeInput').value;
+  const correct = fuzzyOk(val, q.answer);
+  document.getElementById('typeInput').disabled = true;
+  if(correct) score++;
+  else wrongAnswers.push(q);
+  showExplain(correct, `Correct answer: <b>${q.answer}</b>. ${q.explain}`, q.sec);
+}
+
+function nextQuestion(){ idx++; renderQuestion(); }
+
+function renderResults(){
+  const pct = Math.round((score/deck.length)*100);
+  let verdict = "Keep practicing — review the sections below.";
+  if(pct >= 90) verdict = "Excellent — exam-ready on this set!";
+  else if(pct >= 70) verdict = "Solid grasp — a bit more review and you're set.";
+  else if(pct >= 50) verdict = "Getting there — revisit the missed sections.";
+
+  let reviewHtml = '';
+  const bySection = {};
+  wrongAnswers.forEach(q => { bySection[q.sec] = (bySection[q.sec]||0)+1; });
+  Object.keys(bySection).sort((a,b)=>bySection[b]-bySection[a]).forEach(sec=>{
+    reviewHtml += `<div class="review-item"><b>Section ${sec}</b> — missed ${bySection[sec]} question(s). <a href="index.html#section-${sec}" target="_blank">Review →</a></div>`;
+  });
+  if(!reviewHtml) reviewHtml = '<p style="color:#2e7d32;margin-top:10px">No missed sections — great work!</p>';
+
+  document.getElementById('quizArea').innerHTML = `
+    <div class="card result-screen">
+      <h2>Quiz Complete</h2>
+      <div class="score-circle">${score} / ${deck.length}</div>
+      <p>${verdict}</p>
+      <div style="margin-top:14px;text-align:left">${reviewHtml}</div>
+      <div class="action-row">
+        <button onclick="startQuiz()">Try Again</button>
+        <button class="secondary" onclick="retryWrongOnly()" ${wrongAnswers.length===0?'disabled':''}>Retry Missed Only</button>
+      </div>
+    </div>`;
+}
+
+function retryWrongOnly(){
+  deck = shuffle(wrongAnswers);
+  wrongAnswers = [];
+  idx = 0; score = 0;
+  renderQuestion();
+}
+
+document.querySelectorAll('.level-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.level-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeLevel = btn.dataset.level;
+    startQuiz();
+  });
+});
+
+startQuiz();
+</script>
+</body>
+</html>
