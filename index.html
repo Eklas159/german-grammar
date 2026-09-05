@@ -296,7 +296,7 @@
 </div>
 
 <h1>🇩🇪 THE ULTIMATE GERMAN FLUENCY BUILDER SYSTEM</h1>
-<p class="subtitle">Complete Grammar Engine • Engineered for Permanent Retention, Exam Domination & Real-World Fluency (A1 → B2+) • v3.5 — Enhanced with 100+ Examples</p>
+<p class="subtitle">A Practical A1–B1 Grammar Reference, with Selected B1/B2 Extensions • Built for Spaced Practice & Real-World Use • v3.6 — 100+ Worked Examples</p>
 
 <!-- Audio Controls Panel -->
 <div class="audio-controls" id="audioPanel">
@@ -489,6 +489,7 @@ function s(text) {
 <!-- ============ SECTION 2: CASES ============ -->
 <h2 id="section-2">2. THE 4-CASE MASTER FRAMEWORK</h2>
 <p>Every noun in German has a <strong>job</strong> (Case). Identify the job → apply the correct article instantly.</p>
+<p class="compact" style="color:#555;font-size:8.5pt;margin-top:-4px;">🧠 The labels DOER / TARGET / RECEIVER / OWNER below are <strong>learning aids</strong>, not strict definitions — case is really about a noun's grammatical role, not always its real-world meaning. That's why "after <em>sein</em>" is Nominative even with no "doer" (<em>Das ist ein guter Lehrer</em>), and why prepositions like <em>für</em> or <em>mit</em> assign a case by rule, with no DOER/TARGET logic involved at all.</p>
 
 <table>
     <tr>
@@ -725,8 +726,11 @@ function s(text) {
 <h3>🔄 TWO-WAY PREPOSITIONS (Wechselpräpositionen)</h3>
 <p><strong>in, auf, an, unter, über, vor, hinter, neben, zwischen</strong></p>
 <div class="rule-box">
-    <strong>MOVEMENT → Accusative</strong> (Wohin? Where to?) — <span class="example">Ich gehe <u>in den</u> Park.</span><br>
-    <strong>LOCATION → Dative</strong> (Wo? Where at?) — <span class="example">Ich sitze <u>in dem</u> Park.</span>
+    <strong>WOHIN? (destination / change of location) → Accusative</strong> — <span class="example">Ich gehe <u>in den</u> Park.</span><br>
+    <strong>WO? (fixed location) → Dative</strong> — <span class="example">Ich sitze <u>in dem</u> Park.</span><br><br>
+    <strong>The real test is WO? vs WOHIN?, not "is there movement?"</strong> You can move a lot and still answer WO?, as long as you're not changing from one location to another:<br>
+    <span class="example">Ich gehe <u>im Park</u> spazieren. (Dative — moving around WITHIN the park, not INTO it)</span><br>
+    <span class="example">Ich schwimme <u>im See</u>. (Dative — swimming around inside the lake, not arriving at it)</span>
 </div>
 
 <h4>📝 Side-by-Side Contrast Examples (Movement vs. Location):</h4>
@@ -812,7 +816,7 @@ function s(text) {
     <tr><td><strong>Dat</strong></td><td>-<strong>em</strong></td><td>-<strong>er</strong></td><td>-<strong>em</strong></td><td>-<strong>en</strong>*</td></tr>
     <tr><td><strong>Gen</strong></td><td>-<strong>en</strong>*</td><td>-<strong>er</strong></td><td>-<strong>en</strong>*</td><td>-<strong>er</strong></td></tr>
 </table>
-<p class="compact">*Gen M/N and Dat Pl = -en (not the expected -es/-em) because the noun itself already shows -(e)s or -n.</p>
+<p class="compact">*Gen M/N and Dat Pl are the two cells where strong declension breaks from the der-word pattern and uses -en instead of -es/-em — an irregularity to memorize, not something you can derive from the noun's own ending.</p>
 <div class="mnemonic">🧠 <strong>Strong = basically the der/die/das endings mapped onto the adjective</strong> (with minor exceptions in Gen M/N).</div>
 
 <h4>Quick-Apply Examples:</h4>
@@ -828,9 +832,10 @@ function s(text) {
 </table>
 
 <!-- ============ SECTION 6: WORD ORDER ============ -->
-<h2 id="section-6">6. WORD ORDER — THE IRON RULES</h2>
+<h2 id="section-6">6. WORD ORDER — THE CORE RULES</h2>
+<p class="compact" style="color:#555;">These are the reliable default patterns you should use unless you have a specific reason not to. Two common exceptions are noted where they matter: yes/no questions and commands put the verb <strong>first</strong> (V1), not second.</p>
 
-<h3>Rule 1: V2 — The Verb is ALWAYS Position 2 in Main Clauses</h3>
+<h3>Rule 1: V2 — The Verb Takes Position 2 in Statements</h3>
 <table class="compact">
     <tr><th>Position 1</th><th>Position 2 (VERB)</th><th>Rest</th></tr>
     <tr><td><span class="c-nom">Ich</span></td><td><span class="c-verb">gehe</span></td><td>heute in den Park.</td></tr>
@@ -883,11 +888,17 @@ function s(text) {
 <h4>HABEN vs. SEIN Selection:</h4>
 <table class="compact">
     <tr><th>Use SEIN when:</th><th>Examples</th></tr>
-    <tr><td>Movement from A → B</td><td>Ich <strong>bin</strong> nach Berlin <strong>gefahren</strong>.</td></tr>
+    <tr><td>Movement from A → B (no direct object)</td><td>Ich <strong>bin</strong> nach Berlin <strong>gefahren</strong>.</td></tr>
     <tr><td>Change of state</td><td>Er <strong>ist</strong> eingeschlafen / gestorben / gewachsen.</td></tr>
     <tr><td>sein, bleiben, werden, passieren</td><td>Ich <strong>bin</strong> zu Hause <strong>geblieben</strong>.</td></tr>
-    <tr class="highlight"><td>Everything else → HABEN</td><td>Ich <strong>habe</strong> das Buch <strong>gelesen</strong>.</td></tr>
+    <tr class="highlight"><td>Most other verbs → HABEN</td><td>Ich <strong>habe</strong> das Buch <strong>gelesen</strong>.</td></tr>
 </table>
+<div class="warning-box">
+    <strong>⚠️ This is a reliable beginner default, not a complete rule.</strong> The real deciding factor is the verb's <strong>use</strong> in that sentence, not just its meaning:<br>
+    <span class="example">Ich <strong>bin</strong> nach Berlin <strong>gefahren</strong>.</span> (fahren used intransitively = movement → sein)<br>
+    <span class="example">Ich <strong>habe</strong> das Auto <strong>gefahren</strong>.</span> (fahren used transitively, with a direct object = haben)<br>
+    Same verb, different auxiliary — because the second sentence describes operating the car, not the driver's own change of location. A few other motion verbs (e.g. <em>schwimmen</em>) can also take <em>haben</em> when describing the activity itself rather than the journey.
+</div>
 
 <h3>C. Plusquamperfekt (Past Perfect — "had done")</h3>
 <div class="rule-box">
@@ -1088,7 +1099,8 @@ function s(text) {
     • <strong>trotzdem</strong> = adverbial connector → takes Position 1, verb stays Position 2 (INVERSION):<br>
     <span class="example">Es regnet. <span class="c-conj">Trotzdem</span> <span class="c-verb">gehe</span> <span class="c-nom">ich</span> spazieren.</span> (verb in Pos 2 ✓)<br><br>
     <span class="wrong">Es regnet. Trotzdem ich gehe spazieren.</span> ← WRONG!<br>
-    <span class="wrong">Ich gehe spazieren, trotzdem es regnet.</span> ← WRONG! (trotzdem is NOT a subordinating conjunction)
+    <span class="wrong">Ich gehe spazieren, trotzdem es regnet.</span> ← WRONG! (trotzdem is NOT a subordinating conjunction)<br><br>
+    <strong>Note:</strong> trotzdem doesn't have to start the clause — <span class="example">Ich gehe <strong>trotzdem</strong> spazieren.</span> is also fine. Inversion (verb before subject) only happens when trotzdem itself fills Position 1.
 </div>
 
 <!-- ============ SECTION 12: REFLEXIVE VERBS ============ -->
@@ -1213,8 +1225,9 @@ besuchen → <strong>besucht</strong> (NOT gebesucht) | verstehen → <strong>ve
     <tr><td class="example"><span class="c-nom">Er</span> <span class="c-verb">schenkt</span> <span class="c-dat">seiner Freundin</span> <span class="c-acc">einen Ring</span>.</td><td>He gives his girlfriend a ring.</td><td><span class="c-dat">seiner Freundin</span> (Dat) + <span class="c-acc">einen Ring</span> (Acc)</td></tr>
     <tr><td class="example"><span class="c-nom">Der Lehrer</span> <span class="c-verb">erklärt</span> <span class="c-dat">den Schülern</span> <span class="c-acc">die Regel</span>.</td><td>The teacher explains the rule to the students.</td><td><span class="c-dat">den Schülern</span> (Dat Pl) + <span class="c-acc">die Regel</span> (Acc)</td></tr>
 </table>
-<div class="mnemonic">🧠 <strong>Word Order Rule:</strong> Dative (person) comes BEFORE Accusative (thing).<br>
-But if both are pronouns: Accusative comes FIRST → <span class="example">Ich gebe <strong>es ihm</strong>.</span> (NOT: ihm es)</div>
+<div class="mnemonic">🧠 <strong>Word Order Default:</strong> When both objects are full noun phrases, Dative (person) usually comes BEFORE Accusative (thing) — this is the standard order to use.<br>
+But if both are pronouns: Accusative comes FIRST → <span class="example">Ich gebe <strong>es ihm</strong>.</span> (NOT: ihm es)<br>
+If only ONE object is a pronoun, the pronoun jumps ahead of the noun phrase regardless of case: <span class="example">Ich gebe <strong>ihm</strong> das Buch.</span> / <span class="example">Ich gebe <strong>es</strong> dem Mann.</span></div>
 
 <!-- ============ SECTION 15: COMPARISON & IRREGULAR ============ -->
 <h2 id="section-15">15. COMPARISON (Komparativ & Superlativ) + IRREGULAR FORMS</h2>
@@ -1295,6 +1308,17 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
     <tr><td><strong>Suggestion</strong></td><td class="example">An deiner Stelle <strong>würde</strong> ich zum Arzt <strong>gehen</strong>.</td><td>In your place, I would go to the doctor.</td></tr>
     <tr><td><strong>Regret</strong></td><td class="example">Ich <strong>hätte</strong> das nicht <strong>gemacht</strong>.</td><td>I wouldn't have done that.</td></tr>
 </table>
+
+<h4>📝 The Other Modal Konjunktiv II Forms</h4>
+<p>könnte/hätte/wäre/würde are the ones you'll use most, but sollte, müsste, and dürfte also have their own Konjunktiv II meanings — and dürfte has a nuance worth knowing.</p>
+<table class="compact">
+    <tr><th>Form</th><th>Meaning</th><th>Example</th><th>Translation</th></tr>
+    <tr><td><strong>sollte</strong></td><td>should (advice)</td><td class="example">Du <strong>solltest</strong> mehr schlafen.</td><td>You should sleep more.</td></tr>
+    <tr><td><strong>müsste</strong></td><td>would have to / really ought to</td><td class="example">Ich <strong>müsste</strong> eigentlich lernen.</td><td>I really ought to study.</td></tr>
+    <tr><td><strong>dürfte</strong> (permission sense)</td><td>would be allowed to</td><td class="example">Mit einem Visum <strong>dürfte</strong> ich länger bleiben.</td><td>With a visa I would be allowed to stay longer.</td></tr>
+    <tr><td><strong>dürfte</strong> (probability sense)</td><td>is probably / must be (a guess, not permission!)</td><td class="example">Das <strong>dürfte</strong> stimmen.</td><td>That's probably right.</td></tr>
+</table>
+<div class="mnemonic">🧠 <strong>Watch dürfte:</strong> despite coming from dürfen (permission), dürfte is very often used to make a confident guess ("probably"), not to talk about being allowed to do something. Context tells you which one is meant.</div>
 
 <!-- ============ SECTION 17: RELATIVE CLAUSES ============ -->
 <h2 id="section-17">17. RELATIVE CLAUSES</h2>
@@ -1491,7 +1515,13 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
     Steps: Acc object → new Subject (Nom) | Subject → von + Dat | Verb → werden + Partizip II
 </div>
 
-<div class="mnemonic">🧠 <strong>Note:</strong> "worden" (not "geworden") is used in Perfekt Passiv: Das Haus ist gebaut <strong>worden</strong>.</div>
+<div class="mnemonic">🧠 <strong>Note:</strong> "worden" (not "geworden") is used in Perfekt Passiv: Das Haus ist gebaut <strong>worden</strong>. ("geworden" is the normal Partizip II of werden used elsewhere, e.g. Er ist Lehrer <strong>geworden</strong> = He became a teacher.)</div>
+
+<div class="warning-box">
+    <strong>⚠️ Don't confuse this with the Zustandspassiv (state passive):</strong> werden + Partizip II describes the ACTION happening (Vorgangspassiv); sein + Partizip II describes the RESULTING STATE (Zustandspassiv) — these are different constructions, not different tenses of the same one.<br>
+    <span class="example">Der Laden <strong>wird</strong> um 9 Uhr <strong>geöffnet</strong>.</span> (The shop is being opened at 9 — the action)<br>
+    <span class="example">Der Laden <strong>ist</strong> ab 9 Uhr <strong>geöffnet</strong>.</span> (The shop is open from 9 — the resulting state)
+</div>
 
 <!-- ============ SECTION 20: ZU + INFINITIVE ============ -->
 <h2 id="section-20">20. ZU + INFINITIVE CONSTRUCTIONS</h2>
@@ -1508,8 +1538,19 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
     <span class="example">Ich versuche, früh <strong>auf</strong>zu<strong>stehen</strong>.</span> | <span class="example">Er hat vergessen, mich <strong>an</strong>zu<strong>rufen</strong>.</span>
 </div>
 
+<div class="rule-box">
+    <strong>Bare infinitive (NO zu) after these verbs used directly with an activity:</strong> modal verbs (kann, muss, will...), werden (future), lassen, sehen, hören, and — importantly — <strong>gehen, fahren, bleiben, kommen</strong> when they're paired directly with another infinitive describing what you go/stay/come to do:<br>
+    <span class="example">Ich gehe <strong>einkaufen</strong>.</span> (I'm going shopping.)<br>
+    <span class="example">Ich bleibe <strong>sitzen</strong>.</span> (I stay seated.)<br>
+    <span class="example">Wir fahren <strong>skifahren</strong>.</span> (We're going skiing.)<br><br>
+    <strong>This is NOT a blanket "gehen/fahren/bleiben never take zu" rule.</strong> These same verbs need "zu" like any other infinitive complement when THEY are the thing being talked about, governed by a different verb, adjective, or noun:<br>
+    <span class="example">Ich versuche, <strong>zu gehen</strong>.</span> (I'm trying to leave.)<br>
+    <span class="example">Ich hoffe, <strong>zu fahren</strong>.</span> (I hope to go/drive.)<br>
+    <span class="example">Ich beschließe, <strong>zu bleiben</strong>.</span> (I decide to stay.)<br><br>
+    The difference: "gehe einkaufen" is a fixed bare-infinitive pairing (like an AcI construction) describing a single combined action. "versuche, zu gehen" is versuchen governing a normal zu-infinitive clause — a completely different structure that happens to use the same verb "gehen".
+</div>
 <div class="warning-box">
-    <strong>⚠️ NO "zu" with:</strong> Modal verbs (kann, muss, will...), werden (future), lassen, sehen, hören, gehen, fahren, bleiben<br>
+    <strong>⚠️ True no-zu verbs (always bare infinitive, no exception):</strong> modal verbs, werden (future), lassen, and the perception verbs sehen/hören/fühlen.<br>
     <span class="wrong">Ich muss zu gehen.</span> → <span class="correct">Ich muss gehen.</span>
 </div>
 
@@ -1559,45 +1600,41 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 
 <!-- ============ SECTION 23: NOUN GENDER ============ -->
 <h2 id="section-23">23. NOUN GENDER PREDICTION SYSTEM</h2>
-<p>You can predict ~80% of noun genders using these ending patterns:</p>
+<p>German noun gender is only partly predictable. Some endings are near-exceptionless rules; others are loose tendencies with real exceptions. Treating a tendency as a rule is how learners end up confidently wrong — so each pattern below is labeled by how reliable it actually is.</p>
 
 <div class="two-col">
     <div class="section-box">
         <h4>🔵 MASCULINE (der) — Endings:</h4>
         <ul>
-            <li><strong>-er</strong> (der Computer, der Lehrer)</li>
-            <li><strong>-ling</strong> (der Frühling, der Schmetterling)</li>
-            <li><strong>-ismus</strong> (der Tourismus)</li>
-            <li><strong>-or</strong> (der Motor, der Doktor)</li>
-            <li><strong>-ig / -ich</strong> (der König, der Teppich)</li>
+            <li><strong>-er</strong> for agent nouns (person/tool that does something): <strong>STRONG PATTERN</strong> — der Lehrer, der Computer, der Fahrer. <span style="color:#c62828">⚠️ Exception:</span> -er is NOT reliably masculine in general — many kinship/everyday feminine nouns end in -er too: <em>die Mutter, die Tochter, die Schwester, die Butter, die Leiter, die Nummer</em>.</li>
+            <li><strong>-ling</strong> (der Frühling, der Schmetterling): STRONG PATTERN</li>
+            <li><strong>-ismus</strong> (der Tourismus): STRONG PATTERN</li>
+            <li><strong>-or</strong> (der Motor, der Doktor): STRONG PATTERN</li>
+            <li><strong>-ig / -ich</strong> (der König, der Teppich): TENDENCY</li>
         </ul>
-        <p><strong>Categories:</strong> Days, months, seasons, weather (der Montag, der Januar, der Sommer, der Regen), car brands, alcoholic drinks (der Wein)</p>
+        <p><strong>Categories (TENDENCY, not endings):</strong> Days, months, seasons, weather (der Montag, der Januar, der Sommer, der Regen), car brands, alcoholic drinks (der Wein)</p>
     </div>
     <div class="section-box">
         <h4>🔴 FEMININE (die) — Endings:</h4>
         <ul>
-            <li><strong>-ung</strong> (die Wohnung, die Zeitung)</li>
-            <li><strong>-heit / -keit</strong> (die Freiheit, die Möglichkeit)</li>
-            <li><strong>-schaft</strong> (die Freundschaft)</li>
-            <li><strong>-tion / -sion</strong> (die Nation, die Diskussion)</li>
-            <li><strong>-ie / -ei</strong> (die Energie, die Bäckerei)</li>
-            <li><strong>-tät</strong> (die Universität)</li>
-            <li><strong>-enz / -anz</strong> (die Konferenz)</li>
+            <li><strong>-ung, -heit, -keit, -schaft</strong>: <strong>RULE — no known exceptions</strong> (die Wohnung, die Freiheit, die Möglichkeit, die Freundschaft)</li>
+            <li><strong>-tion / -sion, -tät, -enz/-anz</strong>: <strong>RULE — no known exceptions</strong> (die Nation, die Universität, die Konferenz)</li>
+            <li><strong>-ie / -ei</strong> (die Energie, die Bäckerei): STRONG PATTERN</li>
         </ul>
     </div>
 </div>
 <div class="section-box" style="margin-top: 8px;">
     <h4>🟢 NEUTER (das) — Endings:</h4>
     <ul style="columns: 2;">
-        <li><strong>-chen / -lein</strong> (das Mädchen, das Fräulein) — ALL diminutives!</li>
-        <li><strong>-ment</strong> (das Dokument, das Instrument)</li>
-        <li><strong>-um</strong> (das Museum, das Zentrum)</li>
-        <li><strong>-nis</strong> (das Ergebnis, das Geheimnis)</li>
-        <li><strong>Ge- collective</strong> (das Gebäude, das Getränk)</li>
-        <li><strong>Verb as noun</strong> (das Essen, das Schwimmen)</li>
+        <li><strong>-chen / -lein</strong>: <strong>RULE — no known exceptions</strong> (das Mädchen, das Fräulein) — grammatical gender neutralizes ALL diminutives, regardless of the base word's own gender</li>
+        <li><strong>-ment</strong> (das Dokument, das Instrument): STRONG PATTERN</li>
+        <li><strong>-um</strong> (das Museum, das Zentrum): STRONG PATTERN</li>
+        <li><strong>-nis</strong>: <strong style="color:#c62828">TENDENCY ONLY — roughly split, not reliable.</strong> Neuter: das Ergebnis, das Geheimnis, das Verständnis, das Zeugnis. But FEMININE: die Kenntnis, die Erlaubnis, die Bitternis, die Wildnis. Learn each -nis noun's gender individually.</li>
+        <li><strong>Ge- prefix</strong>: <strong style="color:#c62828">TENDENCY ONLY, with common exceptions.</strong> Often neuter for collectives (das Gebäude, das Gebirge, das Getränk), but NOT a rule: der Gedanke, der Geschmack, der Geruch, der Gebrauch are masculine; die Geschichte, die Gewalt are feminine.</li>
+        <li><strong>Infinitive used as noun</strong>: <strong>RULE — always neuter</strong> (das Essen, das Schwimmen)</li>
     </ul>
 </div>
-<div class="mnemonic">🧠 <strong>Golden Rule:</strong> -ung, -heit, -keit, -schaft = ALWAYS feminine (die). No exceptions!</div>
+<div class="mnemonic">🧠 <strong>How to use this table:</strong> Treat RULE-level patterns (-ung/-heit/-keit/-schaft, -chen/-lein, -tion/-tät/-enz, nominalized infinitives) as safe to apply on sight. Treat STRONG PATTERN and TENDENCY entries as a first guess worth checking, not a fact to state confidently — and always learn the article together with the noun, since that's the only method that works 100% of the time.</div>
 
 <!-- ============ SECTION 24: IRREGULAR VERBS ============ -->
 <h2 id="section-24">24. TOP 25 IRREGULAR VERBS (Must Memorize)</h2>
@@ -1893,11 +1930,11 @@ But if both are pronouns: Accusative comes FIRST → <span class="example">Ich g
 
 <!-- ============ FOOTER ============ -->
 <div class="footer">
-    <strong>THE ULTIMATE GERMAN FLUENCY BUILDER SYSTEM v3.5</strong> • Complete A1→B2+ Grammar Engine • 30 Sections • 100+ Worked Examples • 🔊 Audio Pronunciation<br>
+    <strong>THE ULTIMATE GERMAN FLUENCY BUILDER SYSTEM v3.6</strong> • A1–B1 Grammar Reference with Selected B2 Extensions • 30 Sections • 100+ Worked Examples • 🔊 Audio Pronunciation<br>
     Features: N-Deklination • Plusquamperfekt • Full Adjective System • Irregular Comparisons • Case Flowchart • Active Recall • Rich Examples in Every Section<br>
-    Designed for Permanent Retention and Rapid Real-World Execution • Print as PDF (Ctrl+P → Save as PDF) • Audio buttons hidden when printing<br>
-    🎯 Master these 30 sections and you control the ENTIRE structure of the German language.<br>
-    📌 Tip: Print this → Laminate → Review daily for 21 days → German grammar becomes automatic.
+    Built for spaced practice and everyday use • Print as PDF (Ctrl+P → Save as PDF) • Audio buttons hidden when printing<br>
+    🎯 These 30 sections cover the core structure you need for solid A1–B1 German, plus a few useful B2 extensions — not the entire language, but a strong practical foundation.<br>
+    📌 Tip: Print this → Laminate → Review regularly alongside real listening/speaking/writing practice.
 </div>
 
 <!-- ===== AUTO-INSERT AUDIO BUTTONS TO ALL EXAMPLES ===== -->

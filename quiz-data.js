@@ -46,7 +46,7 @@ const Q = [
 
 // ===== SECTION 7b: PERFEKT (haben vs sein) =====
 {sec:7, level:"A2", type:"mc", q:"Ich ___ nach Berlin gefahren. (fahren = movement A→B)", choices:["habe","bin","hatte","war"], answer:"bin", explain:"Movement from A to B uses 'sein' as the auxiliary in Perfekt."},
-{sec:7, level:"A2", type:"mc", q:"Ich ___ das Buch gelesen. (lesen = no movement/change of state)", choices:["bin","habe","werde","war"], answer:"habe", explain:"Everything that isn't movement/change-of-state/sein-bleiben-werden uses 'haben'."},
+{sec:7, level:"A2", type:"mc", q:"Ich ___ das Buch gelesen. (lesen = no movement/change of state)", choices:["bin","habe","werde","war"], answer:"habe", explain:"Most verbs without movement or change-of-state use 'haben' as the default — lesen is one of them."},
 {sec:7, level:"A2", type:"fill", q:"Partizip II of 'sehen' (irregular, ge- + changed stem + -en)", answer:"gesehen", explain:"Irregular participles: ge- + changed stem + -en."},
 {sec:7, level:"A2", type:"fill", q:"Partizip II of 'machen' (regular, ge- + stem + -t)", answer:"gemacht", explain:"Regular participles: ge- + stem + -t."},
 {sec:7, level:"B1", type:"mc", q:"Perfekt of a verb starting with 'ver-' (inseparable prefix) — does it take 'ge-'?", choices:["Yes, always","No, inseparable prefixes never take ge-","Only in questions","Only with sein"], answer:"No, inseparable prefixes never take ge-", explain:"be-, emp-, ent-, er-, ge-, miss-, ver-, zer- never add ge- in the participle: verstanden, not geverstanden."},
@@ -166,7 +166,7 @@ const Q = [
 {sec:6, level:"B1", type:"mc", q:"Which correctly places a pronoun object and a noun object together?", choices:["Ich gebe es dem Mann.","Ich gebe dem Mann es.","Ich gebe es zum Mann.","Ich gebe dem Mann zu es."], answer:"Ich gebe es dem Mann.", explain:"When one object is a pronoun and the other a noun, the pronoun comes first regardless of case."},
 
 // ===== SECTION 7: VERB CONJUGATION / PERFEKT / PLUSQUAMPERFEKT (more practice) =====
-{sec:7, level:"A1", type:"fill", q:"ich hei___ (heißen, ich-form — stem already ends in -ß)", answer:"ße", explain:"ich-form is always the bare stem + -e: ich heiße."},
+{sec:7, level:"A1", type:"fill", q:"ich hei___ (heißen, ich-form — stem already ends in -ß)", answer:"ße", explain:"For regular verbs, the ich-form is the bare stem + -e: ich heiße. (A few verbs like the modals and wissen are exceptions, covered separately.)"},
 {sec:7, level:"A1", type:"fill", q:"du/er fähr___ (fahren, er-form — stem-vowel change a→ä)", answer:"t", explain:"Strong verbs with a→ä change: du fährst, er fährt (stem change + regular -t ending)."},
 {sec:7, level:"A2", type:"mc", q:"Ich ___ zu Hause geblieben. (bleiben = stay/remain)", choices:["habe","bin","hatte","werde"], answer:"bin", explain:"bleiben is one of the sein-bleiben-werden exceptions that use 'sein' even without movement."},
 {sec:7, level:"B1", type:"mc", q:"Bevor ich ankam, ___ der Zug schon abgefahren. (an earlier past action before another past action)", choices:["habe","hatte","bin","war"], answer:"war", explain:"Plusquamperfekt with sein-verbs: war + Partizip II. abfahren = movement → sein."},
